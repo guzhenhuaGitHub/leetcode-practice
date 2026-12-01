@@ -1,4 +1,4 @@
-from hypothesis import Verbosity, example, given, settings
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
 from libs.problem_211 import WordDictionary

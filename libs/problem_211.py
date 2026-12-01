@@ -1,18 +1,13 @@
-from pydantic import BaseModel, Field, model_serializer
+class TrieNode:
+    def __init__(self, key: str | None = None) -> None:
+        self.key = key
+        self.children: dict[str, TrieNode] = {}
+        self.is_word = False
 
 
-class TrieNode(BaseModel):
-    key: str | None = None
-    children: dict[str, "TrieNode"] = Field(default_factory=dict)
-    is_word: bool = False
-
-    @model_serializer
-    def serializer(self) -> dict[str, object]:
-        return {"childre": self.children, "is_word": self.is_word}
-
-
-class WordDictionary(BaseModel):
-    root: TrieNode = Field(default_factory=TrieNode)
+class WordDictionary:
+    def __init__(self) -> None:
+        self.root = TrieNode()
 
     def addWord(self, word: str) -> None:
         node = self.root
@@ -53,4 +48,3 @@ if __name__ == "__main__":
     # obj.addWord("dad")
     # obj.addWord("mad")
     print(obj.search(".."))
-    print(obj.model_dump_json(indent=2))
