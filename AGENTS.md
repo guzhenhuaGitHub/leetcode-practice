@@ -2,46 +2,54 @@
 
 ## Project Overview
 
-Python LeetCode 练习仓库。目前核心题目是 211：用 Trie 实现单词添加和包含 `.` 的搜索。保持解题代码直接、可读，不引入未需要的服务层或框架。
+Python LeetCode 练习仓库。保持解题代码直接、可读，不引入未需要的服务层或框架。
 
-## Architecture & Data Flow
+### Trie Practice Plan
 
-- `libs/problem_211.py`：`TrieNode`、`WordDictionary` 均继承 Pydantic `BaseModel`。状态保存在内存中的可变节点树。
-- 添加：从根节点逐字符创建或复用 `children`，最后设置 `is_word`。
-- 搜索：`search` 委托 `match`；普通字符沿子节点前进，`.` 尝试各子节点。点必须消费一个字符；输入耗尽后检查单词终止标记，不能以叶节点判定单词结束。
-- `tests/test_211.py` 用单词集合及独立字符匹配逻辑作参考模型，不依赖 Trie 内部结构。
-- `main.py` 只是问候脚本，不是题目实现的统一入口。当前实现是同步代码，无外部存储或依赖注入层。
+题单来自此前讨论；以下为按知识点整理的建议练习顺序，不代表已完成。当前正在练习 211。
+
+1. **基础结构**：208 实现 Trie（前缀树）→ 211 添加与搜索单词 - 数据结构设计 → 1804 实现 Trie II（前缀树）。掌握插入、精确/前缀查询、终止标记、通配搜索及计数删除。
+2. **前缀应用**：648 单词替换 → 677 键值映射 → 720 词典中最长的单词 → 2416 字符串的前缀分数和。练习最短词根、前缀聚合与路径条件。
+3. **组合查询与编码**：1268 搜索推荐系统 → 745 前缀和后缀搜索 → 820 单词的压缩编码。练习候选排序、前后缀索引及反向 Trie；对比排序数组等替代方案，不强制每题使用 Trie。
+4. **进阶搜索与结构**：212 单词搜索 II → 1032 字符流 → 1948 删除系统中的重复文件夹。练习 Trie 与回溯、流式后缀查询、子树结构判重的结合。
+
+## New Problem Files
+
+- 仅为用户指定的题目创建 `libs/problem_<题号>.py` 和 `tests/test_<题号>.py`，不提前创建后续题目，也不覆盖已有文件。
+- 先核对题目描述、输入约束、返回规则和提交接口，再按下文测试约定编写 PBT。
+- 新建题目时，将题目提供的 Python 初始模板复制到生产文件，保留类名、方法名和签名；仅补充本地运行所需的标准库导入，或使用等价的内置类型注解。空方法体使用 `pass` 保证语法有效，不写解题逻辑或参考解法；参考模型仅放在测试文件。
+- 测试使用题目要求的类名和方法签名。实现缺失时允许测试失败，不用跳过、预期失败标记或替身掩盖缺失；运行该题测试并报告实际原因，不宣称实现已验证或 TDD Red 阶段已完成。
+- `main.py` 只是问候脚本，不是题目实现的统一入口。
 
 ## Key Directories
 
-- `libs/`：可导入的题目实现，采用 `problem_211.py` 这类合法模块名。
-- `tests/`：对应题目的测试，采用 `test_211.py` 命名。
+- `libs/`：可导入的题目实现。
+- `tests/`：对应题目的测试。
 - `.venv/`：uv 管理的本地环境；缓存与依赖目录不纳入源码修改。
 
 ## Development Commands
 
-在仓库根目录执行：
+在仓库根目录执行；先将 `N` 设为当前题号。题目模块提供可运行示例时才运行最后一条命令。
 
 ```bash
-uv sync                                      # 安装锁定依赖，默认包含 dev 组
-uv run python -m pytest -q tests/test_211.py   # 211 完整相关测试集
-uv run ruff check libs tests main.py          # lint
-uv run mypy libs tests main.py                # 类型检查
-uv run python -m libs.problem_211             # 题目示例
-uv run python main.py                        # 根目录问候脚本
+N=720
+uv sync                                     # 安装锁定依赖，默认包含 dev 组
+uv run python -m pytest -q "tests/test_${N}.py" # 当前题完整相关测试集
+uv run ruff check libs tests main.py         # lint
+uv run mypy libs tests main.py               # 类型检查
+uv run python -m "libs.problem_${N}"         # 题目示例（如有）
 ```
 
-添加依赖使用 `uv add`；测试和检查工具使用 `uv add --dev`。同步提交 `pyproject.toml` 与 `uv.lock`。没有单独配置构建命令或构建后端，不额外引入构建流程。
+测试和检查工具使用 `uv add --dev`。修改开发依赖时同步更新 `pyproject.toml` 与 `uv.lock`。没有单独的构建流程，不额外引入。
 
 ## Code Conventions & Common Patterns
 
-- 编写或修改代码必须符合 Pydantic v2 的模型、字段声明、验证及序列化规范，遵循现有 `BaseModel`、类型注解和默认值工厂模式。
-- 类名用 PascalCase，字段和内部方法用 snake_case；保留题目要求的 API 名称，如 `addWord`。
-- 使用类型注解。递归字段写作 `dict[str, "TrieNode"]`；可变默认值及模型实例使用 `Field(default_factory=...)`。
-- 缺失子节点返回 `False`；查询失败不是异常。不要擅自新增题目约束之外的输入契约。
-- Ruff 启用 `E4/E7/E9/F/I/UP/B`，检查基础错误、导入顺序、现代语法和易错写法。mypy 启用 `pydantic.mypy`、构造参数类型及动态必填别名检查。
-- `TrieNode` 使用 `@model_serializer`；当前输出键包含 `childre`。序列化名称属于现有输出，不在无关任务中顺手更名。
-- 只修改授权范围；写测试时不要顺手修改生产实现，也不要放宽正确断言来消除失败。
+- 生产代码只使用 Python 内置功能和标准库，必须可直接提交到 LeetCode；第三方依赖仅用于测试和开发工具。
+- 类名用 PascalCase，字段和内部方法用 snake_case；保留题目要求的 API 名称。
+- 使用类型注解；在 `__init__` 中初始化实例的可变状态，避免共享类属性或可变默认参数。
+- 输入、返回值和失败行为遵循题目契约，不擅自增加题目约束之外的校验。
+- Ruff 和 mypy 的具体规则以 `pyproject.toml` 为准。
+- 只修改授权范围；测试任务不修改生产实现，也不顺手更改无关输出。
 
 ## Important Files
 
@@ -49,7 +57,6 @@ uv run python main.py                        # 根目录问候脚本
 - `uv.lock`：可重复安装的依赖版本。
 - `.python-version`：开发解释器选择。
 - `.envrc`：本地 direnv 环境入口，使用 `layout uv`；被 Git 忽略。
-- `README.md`：目前为空；运行和检查流程见本文。
 
 ## Runtime/Tooling Preferences
 
@@ -59,9 +66,10 @@ uv run python main.py                        # 根目录问候脚本
 
 ## Testing & QA
 
-- 编写或修改测试必须采用 Hypothesis PBT，通过生成策略和性质断言验证行为；固定回归与边界用例使用 PBT 内的 `@example`，不另写普通参数化测试。
-- pytest + Hypothesis。PBT 生成长度 1–25 的小写单词、最多两个点的搜索模式，以及最多 40 个交错操作；配置最多 100 个生成样例并使用 `derandomize=True`。
-- `@example` 固定覆盖空字典、共享前缀、重复添加、通配符及长度不匹配。保留这些回归边界；失败时修复授权范围内的根因，不改变参考模型来迎合实现。
-- 测试行为与参考模型，不测试源码文本或内部实现。每个样例创建独立 `WordDictionary`，不共享可变状态。
+- 编写或修改测试必须采用 Hypothesis PBT，用独立参考模型验证用户可观察行为，不测试源码文本或内部结构。每个样例使用独立状态。
+- 生成输入遵守当前题目约束；随机规模可缩小以保持测试快速，但应生成有意义的成功、失败和竞争候选场景，避免样例几乎全落在同一结果。
+- 默认配置 `max_examples=100`、`derandomize=True`。
+- 题目示例、固定回归和关键边界放在 PBT 的 `@example` 中，不另写普通参数化测试；按题目选择边界，不生成题目禁止的输入。
+- 保留正确断言和回归边界；失败时修复授权范围内的根因，不改变参考模型来迎合实现。
 - 实现性修改遵循 Red → Green → Refactor；各阶段运行该题完整相关测试集。回归测试需覆盖复现场景和触发边界；不能用静态检查代替实际测试。
 - 没有配置覆盖率阈值或 CI 门禁。交付时说明实际运行的检查与结果；未运行的检查不能声称通过。
