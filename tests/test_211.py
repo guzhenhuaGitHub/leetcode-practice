@@ -41,25 +41,29 @@ def matches(pattern: str, word: str) -> bool:
 @example([("add", "a"), ("search", ".")])
 @example([("add", "a"), ("search", "..")])
 @example([("add", "aa"), ("search", ".a")])
-@example([
-    ("add", "apple"),
-    ("search", "app"),
-    ("add", "app"),
-    ("search", "app"),
-    ("search", "apple"),
-    ("search", "ap."),
-])
-@example([
-    ("add", "bad"),
-    ("add", "dad"),
-    ("add", "mad"),
-    ("add", "bad"),
-    ("search", "pad"),
-    ("search", "bad"),
-    ("search", ".ad"),
-    ("search", "b.."),
-    ("search", "..z"),
-])
+@example(
+    [
+        ("add", "apple"),
+        ("search", "app"),
+        ("add", "app"),
+        ("search", "app"),
+        ("search", "apple"),
+        ("search", "ap."),
+    ]
+)
+@example(
+    [
+        ("add", "bad"),
+        ("add", "dad"),
+        ("add", "mad"),
+        ("add", "bad"),
+        ("search", "pad"),
+        ("search", "bad"),
+        ("search", ".ad"),
+        ("search", "b.."),
+        ("search", "..z"),
+    ]
+)
 def test_search_matches_added_words(actions: list[tuple[str, str]]) -> None:
     dictionary = WordDictionary()
     added: set[str] = set()
