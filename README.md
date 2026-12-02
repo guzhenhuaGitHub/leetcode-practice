@@ -1,0 +1,41 @@
+# LeetCode Python 练习
+
+力扣中国站（leetcode.cn）练习仓库。题目实现位于 `libs/problem_<题号>.py`，对应的 Hypothesis 性质测试位于 `tests/test_<题号>.py`。
+
+## 本地开发
+
+使用 uv 管理环境与依赖。开发解释器为 Python **3.15**，代码最低兼容版本为 **3.10**。
+
+在仓库根目录执行：
+
+```bash
+uv sync
+N=745
+uv run python -m pytest -q "tests/test_${N}.py"
+uv run ruff check "libs/problem_${N}.py" "tests/test_${N}.py"
+uv run mypy "libs/problem_${N}.py" "tests/test_${N}.py"
+```
+
+将 `N` 替换为当前题号。
+
+## 在 VS Code 中使用 Pylance
+
+`uv add pylance` 安装的是 [Lance 数据格式 SDK](https://pypi.org/project/pylance/)，不是微软 Pylance 语言服务。
+
+1. 在 VS Code 中打开仓库根目录，安装并启用 Microsoft [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) 与 [Pylance](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance) 扩展。
+2. 执行 `uv sync`，通过 `Python: Select Interpreter` 选择 `.venv/bin/python`；Windows 使用 `.venv/Scripts/python.exe`。`uv run` 不会切换编辑器解释器。
+3. 将以下配置合并到工作区 `.vscode/settings.json`，启用基础类型检查和整个工作区的诊断：
+
+```json
+{
+  "python.languageServer": "Pylance",
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.diagnosticMode": "workspace"
+}
+```
+
+打开 Python 文件，检查悬停类型、定义跳转和引用查询；在“输出 → Pylance”查看日志，在“问题”面板查看诊断。导入解析失败时先核对所选解释器。
+
+Pylance 提供编辑期反馈，不替代上述命令行检查，也不读取 `[tool.mypy]` 或 `pydantic.mypy` 插件配置。
+
+参考：[Pylance 官方说明](https://github.com/microsoft/pylance-release)。

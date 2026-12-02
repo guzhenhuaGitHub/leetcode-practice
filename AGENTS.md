@@ -64,6 +64,11 @@ uv run python -m "libs.problem_${N}"         # 仅在模块提供可运行示例
 
 使用 **uv** 管理依赖和环境，运行命令优先 `uv run`。不依赖未在仓库定义的本地 helper。
 
+### Python Language Service
+
+- Python 语言服务可用时，优先用其查定义、引用、类型和重命名；修改符号前查引用，修改后查看受影响文件的诊断。不可用时如实说明。
+- 编辑期诊断不替代 Ruff、mypy 或 pytest。Pylance 安装、解释器选择及同名包区别见 `README.md`。
+
 ## Testing & QA
 
 - 编写或修改测试必须采用 Hypothesis PBT，用独立参考模型验证用户可观察行为，不测试源码文本或内部结构。每个样例使用独立状态。
