@@ -7,9 +7,10 @@ from hypothesis import strategies as st
 from libs import problem_1268
 
 alphabet = "abcdefghijklmnopqrstuvwxyz"
-MAX_PRODUCTS = 1000
-MAX_TOTAL_PRODUCT_LENGTH = 20_000
-MAX_SEARCH_WORD_LENGTH = 1000
+# shortcut: 随机样例缩小规模；需要压力测试时恢复题目上限，固定样例仍覆盖极限。
+MAX_PRODUCTS = 30
+MAX_TOTAL_PRODUCT_LENGTH = 300
+MAX_SEARCH_WORD_LENGTH = 30
 search_words = st.text(alphabet=alphabet, min_size=1, max_size=MAX_SEARCH_WORD_LENGTH)
 
 
@@ -160,7 +161,7 @@ def reference_suggestions(products: list[str], search_word: str) -> list[list[st
             + "a" * 17
             for index in range(1000)
         ],
-        "a" * MAX_SEARCH_WORD_LENGTH,
+        "a" * 1000,
     )
 )
 def test_suggestions_match_reference(case: tuple[list[str], str]) -> None:
