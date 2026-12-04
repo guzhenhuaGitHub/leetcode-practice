@@ -11,7 +11,7 @@
 
 ## Trie（字典树）
 
-下一题：[1948. 删除系统中的重复文件夹](https://leetcode.cn/problems/delete-duplicate-folders-in-system/)。
+当前专题非 Plus 题已全部完成；1804 为 Plus，默认跳过。
 
 ### 1. 基础结构
 
@@ -44,8 +44,9 @@
 
 - [x] [212. 单词搜索 II](https://leetcode.cn/problems/word-search-ii/)
 - [x] [1032. 字符流](https://leetcode.cn/problems/stream-of-characters/)
-- [ ] [1948. 删除系统中的重复文件夹](https://leetcode.cn/problems/delete-duplicate-folders-in-system/)
+- [x] [1948. 删除系统中的重复文件夹](https://leetcode.cn/problems/delete-duplicate-folders-in-system/)
 
 完成状态与 Plus 标记已按 leetcode.cn 本人账号的通过记录及官方题目资料核对（2026-12-02）；上述 13 题中仅 1804 为 Plus。
 
 212、1032 已由本人确认通过（2026-12-03）。
+1948 已由本人确认通过（2026-12-04）。
