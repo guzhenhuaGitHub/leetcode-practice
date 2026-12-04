@@ -6,19 +6,19 @@ Python 力扣中国站（leetcode.cn）练习仓库。保持解题代码直接�
 
 ## Practice Plan
 
-- 专题、练习顺序、完成状态和 Plus 标记统一维护在根目录 [index.md](index.md)，不在本文件或 `README.md` 重复题单。
-- “继续下一题”时先读取 `index.md`，按当前专题顺序选择第一道未完成、非 Plus 的题；完成状态待核对时先查已有记录或本人账号，不臆测。
+- 专题分类及专题完成状态维护在根目录 [categories.md](categories.md)；练习顺序、题目完成状态和 Plus 标记维护在 [plan.md](plan.md)，不在本文件或 `README.md` 重复题单。
+- “继续下一题”时先读取 `plan.md`，按当前专题顺序选择第一道未完成、非 Plus 的题；完成状态待核对时先查已有记录或本人账号，不臆测。
 - Plus 题使用 🔒 标记，默认跳过；只有用户明确要求时才创建或练习。
-- 新开专题只在 `index.md` 追加计划；题目经用户确认完成、LeetCode 提交通过或该题相关测试通过后更新 checkbox 和下一题提示，空模板不算完成。
+- 新开专题从 `categories.md` 选择，只在 `plan.md` 追加计划；专题使用二级标题，阶段使用有序列表，题目使用嵌套的无序 checkbox 列表，不使用三级标题。题目经用户确认完成、LeetCode 提交通过或该题相关测试通过后更新 checkbox 和下一题提示，空模板不算完成。专题计划中的非 Plus 题全部完成后，在 `categories.md` 勾选该专题。
 
 ### LeetCode 答题状态与提交记录
 
 - 用户要求查看本人答题状态、提交记录或同步进度时，先读取 `skill://omp-browser-relay`，使用本人已登录的 Chrome；不以公开题面或无登录态请求推断账号状态。
-- 用 `browser.open({ name, url: "https://leetcode.cn/problemset/", app: "relay" })` 打开自有标签。查询范围限于用户指定题目或 `index.md` 的当前专题。
+- 用 `browser.open({ name, url: "https://leetcode.cn/problemset/", app: "relay" })` 打开自有标签。查询范围限于用户指定题目或 `plan.md` 的当前专题。
 - 在该站标签内用 `tab.evaluate` 发起同源只读 `POST /graphql/`，使用 `credentials: "same-origin"` 和 JSON 请求体 `{ query }`。先确认 `userStatus.isSignedIn = true`，再按题目链接中的 `titleSlug` 查询 `questionFrontendId`、`status`、`isPaidOnly`；多题用 GraphQL 别名一次读取。
 - `status = "ac"` 表示本人账号已通过；`isPaidOnly = true` 表示 Plus，按题单规则默认跳过。未登录、请求失败或字段缺失不能当作“未做”。
 - 查看提交记录时，从目标题页的“提交记录”入口或已发现的本人提交详情 URL 读取，按需核对结果、提交时间和语言。查找已有标签时，先过滤 leetcode.cn 的目标页面；不猜提交 ID 或未验证的记录接口。区分“曾经通过”与“最新提交结果”。
-- 题目进度仍只维护在 `index.md`，不在本文件复制记录。账号已通过、仓库已有实现、本地测试通过分别取证，不能互相代替。
+- 题目进度仍只维护在 `plan.md`，不在本文件复制记录。账号已通过、仓库已有实现、本地测试通过分别取证，不能互相代替。
 
 ## New Problem Files
 

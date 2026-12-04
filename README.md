@@ -2,7 +2,7 @@
 
 力扣中国站（leetcode.cn）练习仓库。题目实现位于 `libs/problem_<题号>.py`，对应的 Hypothesis 性质测试位于 `tests/test_<题号>.py`。
 
-专题题单、练习顺序和完成状态见 [解题计划](index.md)；Plus 题标记 🔒，默认跳过。
+专题分类及专题完成状态见 [专题分类](categories.md)；专题题单、练习顺序和题目完成状态见 [解题计划](plan.md)；Plus 题标记 🔒，默认跳过。
 
 ## 本地开发
 
