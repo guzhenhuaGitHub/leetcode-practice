@@ -45,6 +45,106 @@
 https://leetcode.cn/problems/falling-squares/
 """
 
+
+class SegmentNode:
+    def __init__(self, start: int, end: int) -> None:
+        self.max_height = 0
+        self.lazy: int | None = None
+        self.start, self.end = start, end
+        self.left: SegmentNode | None = None
+        self.right: SegmentNode | None = None
+
+    def apply(self, height: int):
+        self.max_height = height
+        self.lazy = height
+
+    def push_down(self):
+        if self.lazy is None or self.start == self.end:
+            return
+
+        if self.left:
+            self.left.apply(self.lazy)
+
+        if self.right:
+            self.right.apply(self.lazy)
+
+        self.lazy = None
+
+
+class SegmentTree:
+    def __init__(self, start: int, end: int) -> None:
+        self.root = SegmentNode(start, end)
+
+    def update(self, height: int, start: int, end: int) -> int:
+        max_height = self._max_height(self.root, start, end)
+        return self._update(self.root, max_height + height, start, end)
+
+    def _update(
+        self, node: SegmentNode, new_max_height: int, start: int, end: int
+    ) -> int:
+        if end < node.start or node.end < start:
+            return node.max_height
+
+        if start <= node.start <= node.end <= end:
+            node.apply(new_max_height)
+            return new_max_height
+
+        self._grow_if_needed(node)
+        node.push_down()
+
+        assert node.left and node.right
+        new_height = max(
+            self._update(node.left, new_max_height, start, end),
+            self._update(node.right, new_max_height, start, end),
+        )
+        node.max_height = new_height
+        return new_height
+
+    def _max_height(self, node: SegmentNode | None, start: int, end: int) -> int:
+        if not node or end < node.start or node.end < start:
+            return 0
+
+        if node.lazy is not None:
+            return node.lazy
+
+        if start <= node.start <= node.end <= end:
+            return node.max_height
+
+        self._grow_if_needed(node)
+        node.push_down()
+        max_height = max(
+            self._max_height(node.left, start, end),
+            self._max_height(node.right, start, end),
+        )
+
+        return max_height
+
+    def _grow_if_needed(self, node: SegmentNode):
+        mid = (node.start + node.end) // 2
+
+        if not node.left:
+            node.left = SegmentNode(node.start, mid)
+
+        if not node.right:
+            node.right = SegmentNode(mid + 1, node.end)
+
+
 class Solution:
     def fallingSquares(self, positions: list[list[int]]) -> list[int]:
-        pass
+        start = min(left for left, size in positions)
+        end = max(left + size - 1 for left, size in positions)
+        tree = SegmentTree(start, end)
+
+        res = []
+        for left, size in positions:
+            height = tree.update(size, left, left + size - 1)
+            res.append(height)
+
+        return res
+
+
+if __name__ == "__main__":
+    # positions = [[1, 2], [2, 3], [6, 1]]
+    # positions = [[1, 1], [2, 1], [2, 31], [1, 1], [1, 1], [1, 1]]
+    positions = [[1, 1], [2, 1], [2, 31], [3, 1]]
+    print(Solution().fallingSquares(positions))
