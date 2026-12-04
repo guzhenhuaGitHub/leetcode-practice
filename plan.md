@@ -35,3 +35,20 @@
 
 212、1032 已由本人确认通过（2026-12-03）。
 1948 已由本人确认通过（2026-12-04）。
+
+## 线段树
+
+当前专题：线段树。首题为 307；本人完成状态待核对，核对后按下列顺序练习。下列题目的完成状态均待核对，暂不勾选。
+
+1. **基础结构与单点修改**：掌握递归建树、区间合并、单点修改和区间查询；对比树状数组的适用范围。
+   - [ ] [307. 区域和检索 - 数组可修改](https://leetcode.cn/problems/range-sum-query-mutable/) — 完成状态待核对
+2. **区间更新与懒标记**：练习区间赋值、区间最大值，以及离散化后的区间映射。
+   - [ ] [699. 掉落的方块](https://leetcode.cn/problems/falling-squares/) — 完成状态待核对
+3. **稀疏区间与动态开点**：处理大坐标范围，按需创建节点；练习区间覆盖、移除和区间加法，区分半开区间与闭区间。
+   - [ ] [715. Range 模块](https://leetcode.cn/problems/range-module/) — 完成状态待核对
+   - [ ] [732. 我的日程安排表 III](https://leetcode.cn/problems/my-calendar-iii/) — 完成状态待核对
+4. **状态合并与应用**：练习区间翻转标记的组合，以及用值域区间查询加速动态规划。
+   - [ ] [2569. 更新数组后处理求和查询](https://leetcode.cn/problems/handling-sum-queries-after-update/) — 完成状态待核对
+   - [ ] [2407. 最长递增子序列 II](https://leetcode.cn/problems/longest-increasing-subsequence-ii/) — 完成状态待核对
+
+本专题只维护练习计划，不提前创建题目档案；不强制每题使用同一种线段树表示，也可对比有序区间、差分等替代方案。
