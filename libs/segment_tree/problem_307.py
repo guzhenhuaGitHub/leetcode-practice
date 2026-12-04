@@ -39,18 +39,97 @@ https://leetcode.cn/problems/range-sum-query-mutable/
 """
 
 
-class NumArray:
-    def __init__(self, nums: list[int]):
-        pass
+class SegmentNode:
+    def __init__(self, sum: int, start: int, end: int) -> None:
+        self.sum = sum
+        self.start = start
+        self.end = end
+        self.left: SegmentNode | None = None
+        self.right: SegmentNode | None = None
+
+
+class SegmentTree:
+    def __init__(self, ary: list[int]) -> None:
+        self.root = self._build(ary, 0, len(ary) - 1)
+
+    def __str__(self) -> str:
+        import json
+
+        return json.dumps(
+            self.root,
+            default=lambda node: {
+                "sum": node.sum,
+                "range": f"[{node.start}, {node.end}]",
+                "left": node.left,
+                "right": node.right,
+            },
+            indent=2,
+        )
+
+    def _build(self, ary: list[int], start: int, end: int) -> SegmentNode:
+        if start == end:
+            return SegmentNode(ary[start], start, end)
+
+        mid = (start + end) // 2
+        left = self._build(ary, start, mid)
+        right = self._build(ary, mid + 1, end)
+
+        node = SegmentNode(left.sum + right.sum, start, end)
+        node.left, node.right = left, right
+        return node
 
     def update(self, index: int, val: int) -> None:
-        pass
+        self._update(self.root, index, val)
+
+    def _update(self, node: SegmentNode | None, index: int, val: int) -> None:
+        if not node or not (node.start <= index <= node.end):
+            return
+
+        if node.start == node.end:
+            node.sum = val
+            return
+
+        self._update(node.left, index, val)
+        self._update(node.right, index, val)
+        node.sum = (node.left.sum if node.left else 0) + (
+            node.right.sum if node.right else 0
+        )
+
+    def sum(self, left: int, right: int) -> int:
+        return self._sum(self.root, left, right)
+
+    def _sum(self, node: SegmentNode, left: int, right: int) -> int:
+        if not node or right < node.start or node.end < left:
+            return 0
+        if left <= node.start and node.end <= right:
+            return node.sum
+
+        sum = 0
+        if node.left:
+            sum += self._sum(node.left, left, right)
+        if node.right:
+            sum += self._sum(node.right, left, right)
+        return sum
+
+
+class NumArray:
+    def __init__(self, nums: list[int]):
+        self.tree = SegmentTree(nums)
+
+    def update(self, index: int, val: int) -> None:
+        self.tree.update(index, val)
 
     def sumRange(self, left: int, right: int) -> int:
-        pass
+        return self.tree.sum(left, right)
 
 
 # Your NumArray object will be instantiated and called as such:
 # obj = NumArray(nums)
 # obj.update(index,val)
 # param_2 = obj.sumRange(left,right)
+
+if __name__ == "__main__":
+    obj = NumArray([100])
+    obj.update(0, -100)
+    param_2 = obj.sumRange(0, 0)
+    print(param_2)
