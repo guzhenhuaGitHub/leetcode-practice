@@ -4,7 +4,7 @@ from itertools import product
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
-from libs import problem_1268
+from libs.trie import problem_1268
 
 alphabet = "abcdefghijklmnopqrstuvwxyz"
 # shortcut: 随机样例缩小规模；需要压力测试时恢复题目上限，固定样例仍覆盖极限。

@@ -1,7 +1,7 @@
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
-from libs.problem_1032 import StreamChecker
+from libs.trie.problem_1032 import StreamChecker
 
 alphabet = "abcdefghijklmnopqrstuvwxyz"
 word_strategy = st.text(alphabet=alphabet, min_size=1, max_size=200)

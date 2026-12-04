@@ -3,7 +3,7 @@ from collections import Counter
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
-from libs.problem_212 import Solution
+from libs.trie.problem_212 import Solution
 
 alphabet = "abcdefghijklmnopqrstuvwxyz"
 

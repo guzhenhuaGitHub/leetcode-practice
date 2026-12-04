@@ -1,7 +1,7 @@
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
-from libs.problem_211 import WordDictionary
+from libs.trie.problem_211 import WordDictionary
 
 words = st.text(alphabet="abcdefghijklmnopqrstuvwxyz", min_size=1, max_size=25)
 

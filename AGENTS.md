@@ -24,6 +24,7 @@ Python 力扣中国站（leetcode.cn）练习仓库。保持解题代码直接�
 ## New Problem Files
 
 - 仅创建用户指定的题目档案，不提前创建后续题目，也不覆盖已有文件。
+- 按 `plan.md` 中题目所属专题确定 `<category>`，使用英文 snake_case 目录名；当前 Trie（字典树）为 `trie`，线段树为 `segment_tree`。实现和测试使用相同分类，不因题目涉及多个标签而复制文件。
 - 先核对题目描述、输入约束、返回规则和提交接口，再按下文测试约定编写 PBT。
 - 在 `problem_<题号>.py` 文件头用模块文档字符串复制 leetcode.cn 官方中文题面：题号、标题、完整描述、输入输出要求、约束、全部示例及其解释，并附中国站题目链接；还须获取并按官方顺序收录题目提供的全部解题提示（tips / hints），与题面中的约束“提示”分开列出，题目未提供时不自行编造。不使用英文题面或自行翻译；除官方解题提示外，不混入题解或自行补充的解释。
 - 新建题目时复制题目提供的 Python 初始模板；仅补充本地运行所需的标准库导入，或使用等价的内置类型注解。仅创建练习档案时，空方法体使用 `pass`，不写解题逻辑；参考模型仅放在测试文件。
@@ -32,21 +33,22 @@ Python 力扣中国站（leetcode.cn）练习仓库。保持解题代码直接�
 
 ## Key Directories
 
-- `libs/problem_<题号>.py`：可导入的题目实现。
-- `tests/test_<题号>.py`：对应题目的测试。
+- `libs/<category>/problem_<题号>.py`：按专题分类的可导入题目实现；分类目录包含 `__init__.py`。
+- `tests/<category>/test_<题号>.py`：同专题下对应题目的测试。
 - `.venv/`：uv 管理的本地环境；缓存与依赖目录不纳入源码修改。
 
 ## Development Commands
 
-在仓库根目录执行；先将 `N` 设为当前题号。
+在仓库根目录执行；先将 `C` 设为当前专题目录名，将 `N` 设为当前题号。
 
 ```bash
+C=trie
 N=720
 uv sync                                     # 安装锁定依赖，默认包含 dev 组
-uv run python -m pytest -q "tests/test_${N}.py" # 当前题完整相关测试集
+uv run python -m pytest -q "tests/${C}/test_${N}.py" # 当前题完整相关测试集
 uv run ruff check libs tests main.py         # lint
 uv run mypy libs tests main.py               # 类型检查
-uv run python -m "libs.problem_${N}"         # 仅在模块提供可运行示例时执行
+uv run python -m "libs.${C}.problem_${N}"     # 仅在模块提供可运行示例时执行
 ```
 
 测试和检查工具使用 `uv add --dev`。修改开发依赖时同步更新 `pyproject.toml` 与 `uv.lock`。没有单独的构建流程，不额外引入。

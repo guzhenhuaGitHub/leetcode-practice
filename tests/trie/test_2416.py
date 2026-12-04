@@ -3,7 +3,7 @@ from collections import Counter
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
-from libs import problem_2416
+from libs.trie import problem_2416
 
 alphabet = "abcdefghijklmnopqrstuvwxyz"
 words = st.text(alphabet=alphabet, min_size=1, max_size=25)

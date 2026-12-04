@@ -1,7 +1,7 @@
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
-from libs.problem_745 import WordFilter
+from libs.trie.problem_745 import WordFilter
 
 alphabet = "abcdefghijklmnopqrstuvwxyz"
 MAX_WORDS = 10_000

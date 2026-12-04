@@ -1,6 +1,6 @@
 # LeetCode Python 练习
 
-力扣中国站（leetcode.cn）练习仓库。题目实现位于 `libs/problem_<题号>.py`，对应的 Hypothesis 性质测试位于 `tests/test_<题号>.py`。
+力扣中国站（leetcode.cn）练习仓库。题目按 [解题计划](plan.md) 的专题分类，实现位于 `libs/<category>/problem_<题号>.py`，对应的 Hypothesis 性质测试位于 `tests/<category>/test_<题号>.py`。专题目录使用英文 snake_case：Trie（字典树）为 `trie`，线段树为 `segment_tree`。
 
 专题分类及专题完成状态见 [专题分类](categories.md)；专题题单、练习顺序和题目完成状态见 [解题计划](plan.md)；Plus 题标记 🔒，默认跳过。
 
@@ -12,13 +12,14 @@
 
 ```bash
 uv sync
+C=trie
 N=745
-uv run python -m pytest -q "tests/test_${N}.py"
-uv run ruff check "libs/problem_${N}.py" "tests/test_${N}.py"
-uv run mypy "libs/problem_${N}.py" "tests/test_${N}.py"
+uv run python -m pytest -q "tests/${C}/test_${N}.py"
+uv run ruff check "libs/${C}/problem_${N}.py" "tests/${C}/test_${N}.py"
+uv run mypy "libs/${C}/problem_${N}.py" "tests/${C}/test_${N}.py"
 ```
 
-将 `N` 替换为当前题号。
+将 `C` 替换为当前专题目录名，将 `N` 替换为当前题号。
 
 ## 在 VS Code 中使用 Pylance
 
