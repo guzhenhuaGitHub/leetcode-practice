@@ -1,91 +1,62 @@
 # Repository Guidelines
 
-## Project Overview
+Python 力扣中国站（leetcode.cn）练习仓库。解题代码保持直接、可读，不引入不必要的框架。
 
-Python 力扣中国站（leetcode.cn）练习仓库。保持解题代码直接、可读，不引入未需要的服务层或框架。
+写入或修改 Markdown 文件时，表述应言简意赅，避免重复和赘述，保留必要信息与约束。
 
-## Practice Plan
+## 练习计划
 
-- 专题分类及专题完成状态维护在根目录 [categories.md](categories.md)；练习顺序、题目完成状态和 Plus 标记维护在 [plan.md](plan.md)，不在本文件或 `README.md` 重复题单。
-- “继续下一题”时先读取 `plan.md`，按当前专题顺序选择第一道未完成、非 Plus 的题；完成状态待核对时先查已有记录或本人账号，不臆测。
-- Plus 题使用 🔒 标记，默认跳过；只有用户明确要求时才创建或练习。
-- 新开专题从 `categories.md` 选择，只在 `plan.md` 追加计划；专题使用二级标题，阶段使用有序列表，题目使用嵌套的无序 checkbox 列表，不使用三级标题。题目经用户确认完成、LeetCode 提交通过或该题相关测试通过后更新 checkbox 和下一题提示，空模板不算完成。专题计划中的非 Plus 题全部完成后，在 `categories.md` 勾选该专题。
-- 创建专题计划时，先按下文“LeetCode 答题状态与提交记录”规则查询拟纳入题单的所有题目的本人账号状态及 Plus 属性，取得完整结果后再写入 `plan.md` 的 checkbox 和 🔒 标记，并更新下一题提示；`status = "ac"` 的非 Plus 题标记 `[x]`，确认未通过的题标记 `[ ]`，Plus 题按上述默认跳过规则处理。未登录、查询失败或字段缺失时，不推断完成状态或 Plus 属性，不用猜测的标记发布计划。
+- `categories.md` 维护专题分类及完成状态；`plan.md` 维护题目顺序、完成状态和 Plus 标记，不在其他文件重复题单。
+- “继续下一题”按当前专题顺序选择首道未完成、非 Plus 题，只读计划，不重新查询账号。“完成状态待核对”不阻断创建档案，也不代表账号未通过；Plus 属性缺失时报告资料缺失，不猜测。
+- Plus 题用 🔒 标记，默认跳过且不勾选；仅用户明确要求时练习。
+- 新专题从 `categories.md` 选择，在 `plan.md` 追加：专题用二级标题，阶段用有序列表，题目用嵌套 checkbox，不用三级标题。
+- 用户确认完成、账号提交通过或相关测试通过后，更新 checkbox 和下一题提示；空模板不算完成。专题全部非 Plus 题完成后，勾选 `categories.md`。
 
-### LeetCode 答题状态与提交记录
+### 账号查询
 
-- 创建专题计划，或用户要求查看本人答题状态、提交记录或同步进度时，先读取 `skill://omp-browser-relay`，使用本人已登录的 Chrome；不以公开题面或无登录态请求推断账号状态。
-- 用 `browser.open({ name, url: "https://leetcode.cn/problemset/", app: "relay" })` 打开自有标签。查询范围限于用户指定题目、`plan.md` 的当前专题或正在创建的专题题单。
-- 在该站标签内用 `tab.evaluate` 发起同源只读 `POST /graphql/`，使用 `credentials: "same-origin"` 和 JSON 请求体 `{ query }`。先确认 `userStatus.isSignedIn = true`，再按题目链接中的 `titleSlug` 查询 `questionFrontendId`、`status`、`isPaidOnly`；多题用 GraphQL 别名一次读取。
-- `status = "ac"` 表示本人账号已通过；`isPaidOnly = true` 表示 Plus，按题单规则默认跳过。未登录、请求失败或字段缺失不能当作“未做”。
-- 查看提交记录时，从目标题页的“提交记录”入口或已发现的本人提交详情 URL 读取，按需核对结果、提交时间和语言。查找已有标签时，先过滤 leetcode.cn 的目标页面；不猜提交 ID 或未验证的记录接口。区分“曾经通过”与“最新提交结果”。
-- 题目进度仍只维护在 `plan.md`，不在本文件复制记录。账号已通过、仓库已有实现、本地测试通过分别取证，不能互相代替。
+- 仅制定专题计划或用户明确要求查看答题状态、提交记录、同步进度时查询；选题和创建档案不触发查询。
+- 制定计划须一次核对全部拟纳入题目的账号状态和 Plus 属性，取得完整结果后再写计划。非 Plus 题 `status = "ac"` 标 `[x]`，确认未通过标 `[ ]`；未登录、请求失败或字段缺失时，不推断、不发布猜测标记。
+- 先读 `skill://omp-browser-relay`，使用本人已登录 Chrome 打开自有标签：`browser.open({ name, url: "https://leetcode.cn/problemset/", app: "relay" })`。范围限用户指定题目或当前／新建专题。
+- 在站内用 `tab.evaluate` 同源只读 `POST /graphql/`，设置 `credentials: "same-origin"`，JSON 请求体为 `{ query }`。先确认 `userStatus.isSignedIn = true`，再按题目链接的 `titleSlug` 查询 `questionFrontendId`、`status`、`isPaidOnly`；多题用别名批量查询。`isPaidOnly = true` 表示 Plus。
+- 提交记录从题页入口或已发现的本人提交详情 URL 读取，核对结果、时间、语言；查找标签先过滤目标 leetcode.cn 页面。不猜提交 ID 或接口，区分“曾经通过”和“最新结果”。
+- 账号通过、仓库实现、本地测试分别取证，不能互相替代；公开题面不能证明账号状态。
 
-## New Problem Files
+## 题目档案
 
-- 仅创建用户指定的题目档案，不提前创建后续题目，也不覆盖已有文件。
-- 按 `plan.md` 中题目所属专题确定 `<category>`，使用英文 snake_case 目录名；当前 Trie（字典树）为 `trie`，线段树为 `segment_tree`。实现和测试使用相同分类，不因题目涉及多个标签而复制文件。
-- 先核对题目描述、输入约束、返回规则和提交接口，再按下文测试约定编写 PBT。
-- 在 `problem_<题号>.py` 文件头用模块文档字符串复制 leetcode.cn 官方中文题面：题号、标题、完整描述、输入输出要求、约束、全部示例及其解释，并附中国站题目链接；还须获取并按官方顺序收录题目提供的全部官方中文解题提示（tips / hints），与题面中的约束“提示”分开列出。接口返回英文提示时，继续查找中国站提供的官方中文版本，不直接收录英文或自行翻译；无法获取官方中文提示时如实报告源缺失，题目未提供提示时不自行编造。不使用英文题面或自行翻译；除官方解题提示外，不混入题解或自行补充的解释。
-- 后续创建题目档案时，在 OMP JavaScript Eval 中调用 `scripts/read_leetcode_problem.mjs` 的 `readLeetCodeProblem(browser, titleSlug)` 获取官方中文题面、中文解题提示、Python3 初始模板和 Plus 属性；调用方式见 `README.md`。脚本使用 Chrome Relay，只读且自动关闭自有标签；源缺失时如实报告，不用英文提示或自行翻译替代。答题状态与提交记录仍按上文独立核对。
-- 新建题目时复制题目提供的 Python 初始模板；仅补充本地运行所需的标准库导入，或使用等价的内置类型注解。仅创建练习档案时，空方法体使用 `pass`，不写解题逻辑；参考模型仅放在测试文件。
-- 实现缺失时如实报告该题测试的失败原因，不用跳过、预期失败标记或替身掩盖缺失，不宣称实现已验证或 TDD Red 阶段已完成。
-- `main.py` 只是问候脚本，不是题目实现的统一入口。
+- 只创建当前指定题目，不提前创建后续题、不覆盖已有文件。按计划所属专题使用英文 snake_case 分类：Trie 为 `trie`，线段树为 `segment_tree`，不按多标签复制。
+- 实现位于 `libs/<category>/problem_<题号>.py`，测试位于 `tests/<category>/test_<题号>.py`；分类目录含 `__init__.py`。`main.py` 仅为问候脚本。
+- 在 OMP JavaScript Eval 调用 `scripts/read_leetcode_problem.mjs` 的 `readLeetCodeProblem(browser, titleSlug)`，用法见 `README.md`。脚本通过 Relay 读取官方中文题面、中文解题提示、Python3 模板及 Plus 属性，并关闭自有标签；不查询账号记录。
+- 模块文档字符串收录题号、标题、完整官方中文描述、输入输出要求、约束、全部示例与解释、链接，以及按官方顺序排列的全部中文解题提示；解题提示与约束“提示”分开。不得使用英文、自行翻译、题解或补充解释；中文源缺失如实报告，无提示不编造。
+- 先核对题面契约，再编写 PBT。复制官方 Python 初始模板，仅补标准库导入或等价内置类型注解；练习空方法用 `pass`，不写解法，参考模型只放测试。
+- 空实现导致检查失败时如实报告，不跳过、标预期失败或用替身掩盖，不宣称实现已验证或 TDD Red 已完成。
 
-## Key Directories
+## 代码与工具
 
-- `libs/<category>/problem_<题号>.py`：按专题分类的可导入题目实现；分类目录包含 `__init__.py`。
-- `tests/<category>/test_<题号>.py`：同专题下对应题目的测试。
-- `.venv/`：uv 管理的本地环境；缓存与依赖目录不纳入源码修改。
+- 生产代码仅用内置功能和标准库，可直接提交 LeetCode；第三方依赖仅用于测试、开发工具。
+- 保留题目类名、方法名和签名；其他类名用 PascalCase，字段和内部方法用 snake_case。使用类型注解，实例可变状态在 `__init__` 初始化，不用共享类属性或可变默认参数。
+- 遵循输入、返回和失败契约，不增加题外校验。只改授权范围；测试任务不改生产实现或无关输出。
+- 开发 Python 固定 **3.15**，最低兼容 **>=3.10**，未经授权不提高最低版本。用 **uv** 管理环境、依赖，优先 `uv run`，不依赖仓库未定义的 helper。
+- 配置在 `pyproject.toml`，pytest 使用 `pythonpath = ["."]`；`uv.lock` 锁定依赖，`.python-version` 选择解释器，`.envrc` 为被 Git 忽略的 direnv 入口。`.venv/` 和缓存不纳入源码修改。
+- 测试、检查工具用 `uv add --dev`，同步更新 `pyproject.toml` 与 `uv.lock`；不引入额外构建流程。
+- Python 语言服务可用时，用其查定义、引用、类型和重命名；改符号前查引用，改后查受影响文件诊断，不可用如实说明。编辑期诊断不替代以下检查；Pylance 配置及同名包区别见 `README.md`。
 
-## Development Commands
-
-在仓库根目录执行；先将 `C` 设为当前专题目录名，将 `N` 设为当前题号。
+在仓库根目录设置当前专题 `C` 和题号 `N`：
 
 ```bash
 C=trie
 N=720
-uv sync                                     # 安装锁定依赖，默认包含 dev 组
-uv run python -m pytest -q "tests/${C}/test_${N}.py" # 当前题完整相关测试集
-uv run ruff check libs tests main.py         # lint
-uv run mypy libs tests main.py               # 类型检查
-uv run python -m "libs.${C}.problem_${N}"     # 仅在模块提供可运行示例时执行
+uv sync
+uv run python -m pytest -q "tests/${C}/test_${N}.py"
+uv run ruff check "libs/${C}/problem_${N}.py" "tests/${C}/test_${N}.py"
+uv run mypy "libs/${C}/problem_${N}.py" "tests/${C}/test_${N}.py"
+uv run python -m "libs.${C}.problem_${N}" # 仅在模块有可运行示例时
 ```
 
-测试和检查工具使用 `uv add --dev`。修改开发依赖时同步更新 `pyproject.toml` 与 `uv.lock`。没有单独的构建流程，不额外引入。
+## 测试与验证
 
-## Code Conventions & Common Patterns
-
-- 生产代码只使用 Python 内置功能和标准库，必须可直接提交到 LeetCode；第三方依赖仅用于测试和开发工具。
-- 类名用 PascalCase，字段和内部方法用 snake_case；实现与测试保留题目要求的类名、方法名和签名。
-- 使用类型注解；在 `__init__` 中初始化实例的可变状态，避免共享类属性或可变默认参数。
-- 输入、返回值和失败行为遵循题目契约，不擅自增加题目约束之外的校验。
-- 只修改授权范围；测试任务不修改生产实现，也不顺手更改无关输出。
-
-## Important Files
-
-- `pyproject.toml`：依赖、Ruff、mypy 与 pytest 配置；pytest 的 `pythonpath = ["."]` 支持根目录模块导入。
-- `uv.lock`：可重复安装的依赖版本。
-- `.python-version`：开发解释器选择。
-- `.envrc`：本地 direnv 环境入口，被 Git 忽略。
-
-## Runtime/Tooling Preferences
-
-开发解释器固定为 Python **3.15**，最低兼容版本为 **>=3.10**。不要无授权提高最低版本。
-
-使用 **uv** 管理依赖和环境，运行命令优先 `uv run`。不依赖未在仓库定义的本地 helper。
-
-### Python Language Service
-
-- Python 语言服务可用时，优先用其查定义、引用、类型和重命名；修改符号前查引用，修改后查看受影响文件的诊断。不可用时如实说明。
-- 编辑期诊断不替代 Ruff、mypy 或 pytest。Pylance 安装、解释器选择及同名包区别见 `README.md`。
-
-## Testing & QA
-
-- 编写或修改测试必须采用 Hypothesis PBT，用独立参考模型验证用户可观察行为，不测试源码文本或内部结构。每个样例使用独立状态。
-- 生成策略显式使用题目给定的完整合法范围，不擅自缩小数量、长度等上下限；总长度等关联约束通过预算分配保证，不独立放大各字段后再过滤非法样例。
-- 随机样例兼顾成功、失配、共享前缀和候选竞争等行为。每项题目约束的上下界及关键关联边界用 PBT 的 `@example` 固定覆盖，不另写普通参数化测试。
-- 默认配置 `max_examples=100`、`derandomize=True`。
-- 保留正确断言和回归边界；失败时修复授权范围内的根因，不改变参考模型来迎合实现。
-- 实现性修改遵循 Red → Green → Refactor；各阶段运行该题完整相关测试集。回归测试需覆盖复现场景和触发边界；不能用静态检查代替实际测试。
-- 交付时说明实际运行的检查与结果；未运行的检查不能声称通过。
+- 新增或修改测试使用 Hypothesis PBT，以独立参考模型验证用户可观察行为，不测源码或内部结构；每个样例使用独立状态。
+- 策略显式覆盖题目完整合法范围，不缩小数量、长度等上下限；关联约束用预算分配保证，不生成超限字段再过滤。
+- 随机样例兼顾成功、失配、共享前缀、候选竞争；每项约束的上下界及关键关联边界用 `@example` 固定覆盖，不另写普通参数化测试。
+- 默认 `max_examples=100`、`derandomize=True`。保留正确断言和回归边界，不改参考模型迎合实现；只修授权范围内根因。
+- 实现改动遵循 Red → Green → Refactor，各阶段运行该题完整相关测试集；回归覆盖复现场景及触发边界，静态检查不能替代测试。
+- 交付列出实际检查及结果，不声称未运行的检查通过。
