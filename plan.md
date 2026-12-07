@@ -38,7 +38,7 @@
 
 ## 线段树
 
-当前专题：线段树。307、699 已由本人确认通过（2026-12-04）；715 已由本人确认通过（2026-12-07）。下一题为 732；其完成状态待核对，核对后再练习。其余题目的完成状态仍待核对。
+当前专题：线段树。307、699 已由本人确认通过（2026-12-04）；715 已由本人确认通过（2026-12-07）。当前练习 732，已核对本人账号尚未通过且非 Plus（2026-12-07）；已创建题面、空模板和测试，未完成实现。其余题目的完成状态仍待核对。
 
 1. **基础结构与单点修改**：掌握递归建树、区间合并、单点修改和区间查询；对比树状数组的适用范围。
    - [x] [307. 区域和检索 - 数组可修改](https://leetcode.cn/problems/range-sum-query-mutable/)
@@ -46,7 +46,7 @@
    - [x] [699. 掉落的方块](https://leetcode.cn/problems/falling-squares/)
 3. **稀疏区间与动态开点**：处理大坐标范围，按需创建节点；练习区间覆盖、移除和区间加法，区分半开区间与闭区间。
    - [x] [715. Range 模块](https://leetcode.cn/problems/range-module/)
-   - [ ] [732. 我的日程安排表 III](https://leetcode.cn/problems/my-calendar-iii/) — 完成状态待核对
+   - [ ] [732. 我的日程安排表 III](https://leetcode.cn/problems/my-calendar-iii/) — 已核对尚未通过，非 Plus；题面、空模板和测试已创建
 4. **状态合并与应用**：练习区间翻转标记的组合，以及用值域区间查询加速动态规划。
    - [ ] [2569. 更新数组后处理求和查询](https://leetcode.cn/problems/handling-sum-queries-after-update/) — 完成状态待核对
    - [ ] [2407. 最长递增子序列 II](https://leetcode.cn/problems/longest-increasing-subsequence-ii/) — 完成状态待核对

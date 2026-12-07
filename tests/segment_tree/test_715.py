@@ -50,23 +50,55 @@ def reference_queries(operations: list[Operation]) -> list[bool]:
 @given(operations=range_operations())
 @example(operations=[])
 @example(operations=[("queryRange", 1, LIMIT)])
-@example(operations=[("addRange", 10, 20), ("removeRange", 14, 16),
-                     ("queryRange", 10, 14), ("queryRange", 13, 15),
-                     ("queryRange", 16, 17)])
-@example(operations=[("addRange", 1, 2), ("queryRange", 2, 3),
-                     ("addRange", 2, 3), ("queryRange", 1, 3),
-                     ("removeRange", 2, 3), ("queryRange", 1, 2),
-                     ("queryRange", 1, 3)])
-@example(operations=[("removeRange", 1, LIMIT), ("addRange", 1, LIMIT),
-                     ("addRange", 1, LIMIT), ("queryRange", 1, LIMIT),
-                     ("removeRange", 2, LIMIT - 1), ("queryRange", 1, 2),
-                     ("queryRange", LIMIT - 1, LIMIT), ("queryRange", 1, LIMIT),
-                     ("addRange", 2, LIMIT - 1), ("queryRange", 1, LIMIT),
-                     ("removeRange", 1, LIMIT), ("queryRange", 1, LIMIT)])
-@example(operations=[("addRange", 1, LIMIT), ("queryRange", 1, LIMIT),
-                     ("removeRange", 1, LIMIT), ("queryRange", 1, LIMIT)] * 2500)
-@example(operations=[("addRange", 2 * i + 1, 2 * i + 2) for i in range(5000)]
-         + [("queryRange", 2 * i + 1, 2 * i + 3) for i in range(5000)])
+@example(
+    operations=[
+        ("addRange", 10, 20),
+        ("removeRange", 14, 16),
+        ("queryRange", 10, 14),
+        ("queryRange", 13, 15),
+        ("queryRange", 16, 17),
+    ]
+)
+@example(
+    operations=[
+        ("addRange", 1, 2),
+        ("queryRange", 2, 3),
+        ("addRange", 2, 3),
+        ("queryRange", 1, 3),
+        ("removeRange", 2, 3),
+        ("queryRange", 1, 2),
+        ("queryRange", 1, 3),
+    ]
+)
+@example(
+    operations=[
+        ("removeRange", 1, LIMIT),
+        ("addRange", 1, LIMIT),
+        ("addRange", 1, LIMIT),
+        ("queryRange", 1, LIMIT),
+        ("removeRange", 2, LIMIT - 1),
+        ("queryRange", 1, 2),
+        ("queryRange", LIMIT - 1, LIMIT),
+        ("queryRange", 1, LIMIT),
+        ("addRange", 2, LIMIT - 1),
+        ("queryRange", 1, LIMIT),
+        ("removeRange", 1, LIMIT),
+        ("queryRange", 1, LIMIT),
+    ]
+)
+@example(
+    operations=[
+        ("addRange", 1, LIMIT),
+        ("queryRange", 1, LIMIT),
+        ("removeRange", 1, LIMIT),
+        ("queryRange", 1, LIMIT),
+    ]
+    * 2500
+)
+@example(
+    operations=[("addRange", 2 * i + 1, 2 * i + 2) for i in range(5000)]
+    + [("queryRange", 2 * i + 1, 2 * i + 3) for i in range(5000)]
+)
 def test_operations_match_compressed_reference(operations: list[Operation]) -> None:
     expected = iter(reference_queries(operations))
     module = RangeModule()

@@ -21,6 +21,22 @@ uv run mypy "libs/${C}/problem_${N}.py" "tests/${C}/test_${N}.py"
 
 将 `C` 替换为当前专题目录名，将 `N` 替换为当前题号。
 
+## 读取官方题面
+
+在 OMP 的 JavaScript Eval 中调用项目脚本，使用已连接的 Chrome Relay：
+
+```javascript
+const { readLeetCodeProblem } = await import(`${process.cwd()}/scripts/read_leetcode_problem.mjs`);
+const problem = await readLeetCodeProblem(browser, "range-module");
+console.log(problem);
+```
+
+参数为中国站题目链接中的 slug。结果包含题号、中文标题、官方中文题面 HTML（含示例与约束）、按顺序排列的官方中文解题提示、Python3 初始模板和 Plus 属性。
+
+脚本只读，不生成文件、不提交代码、不查询本人答题状态；结束时关闭自己创建的标签。中文提示从题页读取，不翻译英文提示；资料不完整时报告“源缺失”，不返回猜测内容。页面结构变化可能使提示提取失败。
+
+此脚本依赖 OMP 提供的 `browser`，不能直接用 Node 或 uv 运行；不新增项目依赖。
+
 ## 在 VS Code 中使用 Pylance
 
 `uv add pylance` 安装的是 [Lance 数据格式 SDK](https://pypi.org/project/pylance/)，不是微软 Pylance 语言服务。

@@ -26,9 +26,30 @@ def range_cases(draw: st.DrawFn) -> Case:
 @example(case=([-100], [("sumRange", 0, 0), ("update", 0, 100), ("sumRange", 0, 0)]))
 @example(case=([100], [("update", 0, -100), ("sumRange", 0, 0)]))
 @example(case=([0], []))
-@example(case=([2, -2, 3, -3, 4], [("sumRange", 1, 3), ("update", 4, -100), ("sumRange", 0, 4)]))
-@example(case=([0, 0], [("update", 0, 100), ("update", 0, 100), ("update", 0, -100), ("sumRange", 0, 1), ("sumRange", 1, 1)]))
-@example(case=([-100] * 30000, [("sumRange", 0, 29999), ("update", 29999, 100), ("sumRange", 29999, 29999)]))
+@example(
+    case=(
+        [2, -2, 3, -3, 4],
+        [("sumRange", 1, 3), ("update", 4, -100), ("sumRange", 0, 4)],
+    )
+)
+@example(
+    case=(
+        [0, 0],
+        [
+            ("update", 0, 100),
+            ("update", 0, 100),
+            ("update", 0, -100),
+            ("sumRange", 0, 1),
+            ("sumRange", 1, 1),
+        ],
+    )
+)
+@example(
+    case=(
+        [-100] * 30000,
+        [("sumRange", 0, 29999), ("update", 29999, 100), ("sumRange", 29999, 29999)],
+    )
+)
 @example(case=([100] * 30000, [("update", 0, -100), ("sumRange", 0, 29999)]))
 @example(case=([0], [("update", 0, 100), ("sumRange", 0, 0)] * 15000))
 def test_operations_match_list_reference(case: Case) -> None:

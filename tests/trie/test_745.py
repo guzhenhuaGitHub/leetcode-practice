@@ -78,7 +78,9 @@ def reference_index(dictionary: list[str], pref: str, suff: str) -> int:
         * (MAX_CALLS // 2),
     )
 )
-def test_filter_matches_reference(case: tuple[list[str], list[tuple[str, str]]]) -> None:
+def test_filter_matches_reference(
+    case: tuple[list[str], list[tuple[str, str]]],
+) -> None:
     dictionary, queries = case
     expected = {query: reference_index(dictionary, *query) for query in set(queries)}
     word_filter = WordFilter(dictionary.copy())

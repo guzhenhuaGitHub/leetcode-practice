@@ -149,7 +149,12 @@ class RangeModule:
 # obj.removeRange(left,right)
 
 if __name__ == "__main__":
-    operations = [('addRange', 1, 6), ('removeRange', 1, 4), ('addRange', 1, 3), ('queryRange', 1, 6)]
+    operations = [
+        ("addRange", 1, 6),
+        ("removeRange", 1, 4),
+        ("addRange", 1, 3),
+        ("queryRange", 1, 6),
+    ]
 
     obj = RangeModule()
     for op, left, right in operations:

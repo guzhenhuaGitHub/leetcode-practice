@@ -73,10 +73,44 @@ def reference_remaining(paths: list[list[str]]) -> list[tuple[str, ...]]:
 @example(paths=[["a"]])
 @example(paths=[["a"], ["b"]])
 @example(paths=[["a"], ["c"], ["d"], ["a", "b"], ["c", "b"], ["d", "a"]])
-@example(paths=[["a"], ["c"], ["a", "b"], ["c", "b"], ["a", "b", "x"], ["a", "b", "x", "y"], ["w"], ["w", "y"]])
+@example(
+    paths=[
+        ["a"],
+        ["c"],
+        ["a", "b"],
+        ["c", "b"],
+        ["a", "b", "x"],
+        ["a", "b", "x", "y"],
+        ["w"],
+        ["w", "y"],
+    ]
+)
 @example(paths=[["a", "b"], ["c", "d"], ["c"], ["a"]])
-@example(paths=[["a"], ["a", "x"], ["a", "x", "y"], ["a", "z"], ["b"], ["b", "x"], ["b", "x", "y"], ["b", "z"]])
-@example(paths=[["a"], ["a", "x"], ["a", "x", "y"], ["a", "z"], ["b"], ["b", "x"], ["b", "x", "y"], ["b", "z"], ["b", "w"]])
+@example(
+    paths=[
+        ["a"],
+        ["a", "x"],
+        ["a", "x", "y"],
+        ["a", "z"],
+        ["b"],
+        ["b", "x"],
+        ["b", "x", "y"],
+        ["b", "z"],
+    ]
+)
+@example(
+    paths=[
+        ["a"],
+        ["a", "x"],
+        ["a", "x", "y"],
+        ["a", "z"],
+        ["b"],
+        ["b", "x"],
+        ["b", "x", "y"],
+        ["b", "z"],
+        ["b", "w"],
+    ]
+)
 @example(paths=[["a"] * depth for depth in range(1, 501)])
 @example(
     paths=[
@@ -84,7 +118,18 @@ def reference_remaining(paths: list[list[str]]) -> list[tuple[str, ...]]:
         for index in range(20_000)
     ]
 )
-@example(paths=[["b"],["b","d"],["b","d","d"],["b","e"],["c"],["c","d"],["c","e"],["c","e","d"]])
+@example(
+    paths=[
+        ["b"],
+        ["b", "d"],
+        ["b", "d", "d"],
+        ["b", "e"],
+        ["c"],
+        ["c", "d"],
+        ["c", "e"],
+        ["c", "e", "d"],
+    ]
+)
 def test_remaining_folders_match_reference(paths: list[list[str]]) -> None:
     expected = reference_remaining(paths)
     actual = Solution().deleteDuplicateFolder([path.copy() for path in paths])
