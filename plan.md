@@ -38,7 +38,7 @@
 
 ## 线段树
 
-当前专题：线段树。307、699 已由本人确认通过（2026-12-04）；715、732 已由本人确认通过（2026-12-07）；2569 已由本人确认通过（2026-12-08）。下一题：2407，完成状态待核对，Plus 属性缺失。
+当前专题非 Plus 题已全部完成。307、699 已由本人确认通过（2026-12-04）；715、732 已由本人确认通过（2026-12-07）；2569、2407 已由本人确认通过（2026-12-08）。下一专题从 [专题分类](categories.md) 选择。
 
 1. **基础结构与单点修改**：掌握递归建树、区间合并、单点修改和区间查询；对比树状数组的适用范围。
    - [x] [307. 区域和检索 - 数组可修改](https://leetcode.cn/problems/range-sum-query-mutable/)
@@ -49,6 +49,6 @@
    - [x] [732. 我的日程安排表 III](https://leetcode.cn/problems/my-calendar-iii/) — 本人确认通过（2026-12-07），非 Plus
 4. **状态合并与应用**：练习区间翻转标记的组合，以及用值域区间查询加速动态规划。
    - [x] [2569. 更新数组后处理求和查询](https://leetcode.cn/problems/handling-sum-queries-after-update/) — 本人确认通过（2026-12-08），非 Plus
-   - [ ] [2407. 最长递增子序列 II](https://leetcode.cn/problems/longest-increasing-subsequence-ii/) — 完成状态待核对
+   - [x] [2407. 最长递增子序列 II](https://leetcode.cn/problems/longest-increasing-subsequence-ii/) — 本人确认通过（2026-12-08），非 Plus
 
 本专题只维护练习计划，不提前创建题目档案；不强制每题使用同一种线段树表示，也可对比有序区间、差分等替代方案。
