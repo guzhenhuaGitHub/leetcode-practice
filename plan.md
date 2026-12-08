@@ -55,7 +55,7 @@
 
 ## 单调栈
 
-当前专题：单调栈。739、84、85 已由本人确认通过（2026-12-08）。下一题：907. 子数组的最小值之和，非 Plus。
+当前专题：单调栈。739、84、85、907 已由本人确认通过（2026-12-08）。下一题：2104. 子数组范围和，非 Plus。
 
 1. **基础找边界**：掌握下一个更大元素、下标栈与循环数组，区分严格与非严格比较。
    - [x] [496. 下一个更大元素 I](https://leetcode.cn/problems/next-greater-element-i/)
@@ -66,7 +66,7 @@
    - [x] [85. 最大矩形](https://leetcode.cn/problems/maximal-rectangle/)
    - [x] [42. 接雨水](https://leetcode.cn/problems/trapping-rain-water/)
 3. **子数组贡献计数**：用左右边界分配子数组，避免重复值重复计数；结合前缀和。
-   - [ ] [907. 子数组的最小值之和](https://leetcode.cn/problems/sum-of-subarray-minimums/)
+   - [x] [907. 子数组的最小值之和](https://leetcode.cn/problems/sum-of-subarray-minimums/)
    - [ ] [2104. 子数组范围和](https://leetcode.cn/problems/sum-of-subarray-ranges/)
    - [ ] [1856. 子数组最小乘积的最大值](https://leetcode.cn/problems/maximum-subarray-min-product/)
 
