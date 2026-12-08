@@ -55,14 +55,14 @@
 
 ## 单调栈
 
-当前专题：单调栈。739 已由本人确认通过（2026-12-08）。下一题：84. 柱状图中最大的矩形，非 Plus。
+当前专题：单调栈。739、84 已由本人确认通过（2026-12-08）。下一题：85. 最大矩形，非 Plus。
 
 1. **基础找边界**：掌握下一个更大元素、下标栈与循环数组，区分严格与非严格比较。
    - [x] [496. 下一个更大元素 I](https://leetcode.cn/problems/next-greater-element-i/)
    - [x] [503. 下一个更大元素 II](https://leetcode.cn/problems/next-greater-element-ii/)
    - [x] [739. 每日温度](https://leetcode.cn/problems/daily-temperatures/)
 2. **面积与积水**：利用左右边界计算宽度，处理等高柱子；将矩阵转为柱状图。
-   - [ ] [84. 柱状图中最大的矩形](https://leetcode.cn/problems/largest-rectangle-in-histogram/)
+   - [x] [84. 柱状图中最大的矩形](https://leetcode.cn/problems/largest-rectangle-in-histogram/)
    - [ ] [85. 最大矩形](https://leetcode.cn/problems/maximal-rectangle/)
    - [x] [42. 接雨水](https://leetcode.cn/problems/trapping-rain-water/)
 3. **子数组贡献计数**：用左右边界分配子数组，避免重复值重复计数；结合前缀和。
