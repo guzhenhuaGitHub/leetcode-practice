@@ -53,8 +53,97 @@ https://leetcode.cn/problems/handling-sum-queries-after-update/
 """
 
 
+class SegmentNode:
+    __slots__ = ("start", "end", "ones", "flip", "left", "right")
+
+    def __init__(self, nums: list[int], start: int, end: int) -> None:
+        self.start, self.end = start, end
+        self.flip = False
+        self.left: SegmentNode | None = None
+        self.right: SegmentNode | None = None
+
+        if start == end:
+            self.ones = nums[start]
+        else:
+            mid = (start + end) // 2
+            self.left = SegmentNode(nums, start, mid)
+            self.right = SegmentNode(nums, mid + 1, end)
+            self.ones = self.left.ones + self.right.ones
+
+    def apply_flip(self) -> None:
+        self.ones = (self.end + 1 - self.start) - self.ones
+        self.flip ^= True
+
+    def pull_down(self) -> None:
+        if not self.flip:
+            return
+
+        assert self.left and self.right
+        self.left.apply_flip()
+        self.right.apply_flip()
+        self.flip = False
+
+
+class SegmentTree:
+    def __init__(self, nums: list[int]) -> None:
+        self.root = SegmentNode(nums, 0, len(nums) - 1)
+
+    def flip(self, start: int, end: int):
+        self._flip(self.root, start, end)
+
+    def _flip(self, node: SegmentNode | None, start: int, end: int):
+        if not node or node.end < start or end < node.start:
+            return
+
+        if start <= node.start <= node.end <= end:
+            node.apply_flip()
+            return
+
+        node.pull_down()
+        assert node.left and node.right
+        self._flip(node.left, start, end)
+        self._flip(node.right, start, end)
+        node.ones = node.left.ones + node.right.ones
+
+
 class Solution:
     def handleQuery(
         self, nums1: list[int], nums2: list[int], queries: list[list[int]]
     ) -> list[int]:
-        pass
+        tree, total, res = SegmentTree(nums1), sum(nums2), []
+        for query in queries:
+            match query[0]:
+                case 1:
+                    tree.flip(query[1], query[2])
+                case 2:
+                    total += tree.root.ones * query[1]
+                case 3:
+                    res.append(total)
+        return res
+
+
+if __name__ == "__main__":
+    case = (
+        [0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 1],
+        [6, 10, 9, 14, 32, 15, 18, 26, 8, 25, 44, 8, 19, 47, 37, 19, 5, 28, 40],
+        [
+            [1, 12, 15],
+            [1, 13, 18],
+            [2, 15, 0],
+            [1, 11, 15],
+            [2, 3, 0],
+            [1, 3, 11],
+            [1, 17, 17],
+            [3, 0, 0],
+            [2, 30, 0],
+            [2, 6, 0],
+            [2, 14, 0],
+            [1, 7, 14],
+            [2, 30, 0],
+            [3, 0, 0],
+            [1, 11, 18],
+            [3, 0, 0],
+            [3, 0, 0],
+        ],
+    )
+    print(Solution().handleQuery(case[0], case[1], case[2]))
