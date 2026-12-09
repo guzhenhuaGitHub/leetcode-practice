@@ -74,7 +74,7 @@
 
 ## 滑动窗口
 
-当前专题：滑动窗口。1456、209、1004 已由本人确认通过（2026-12-09）。下一题：76. 最小覆盖子串，非 Plus。
+当前专题：滑动窗口。1456、209、1004、76 已由本人确认通过（2026-12-09）。下一题：239. 滑动窗口最大值，非 Plus。
 
 1. **定长窗口**：维护窗口内统计量，理解移入与移出。
    - [x] [643. 子数组最大平均数 I](https://leetcode.cn/problems/maximum-average-subarray-i/)
@@ -87,7 +87,7 @@
 3. **频次与覆盖**：维护字符计数，区分精确匹配与覆盖要求。
    - [x] [567. 字符串的排列](https://leetcode.cn/problems/permutation-in-string/)
    - [x] [438. 找到字符串中所有字母异位词](https://leetcode.cn/problems/find-all-anagrams-in-a-string/)
-   - [ ] [76. 最小覆盖子串](https://leetcode.cn/problems/minimum-window-substring/)
+   - [x] [76. 最小覆盖子串](https://leetcode.cn/problems/minimum-window-substring/)
 4. **单调队列进阶**：维护窗口极值；结合前缀和处理含负数的最短区间。
    - [ ] [239. 滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/)
    - [ ] [862. 和至少为 K 的最短子数组](https://leetcode.cn/problems/shortest-subarray-with-sum-at-least-k/)
