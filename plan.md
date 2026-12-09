@@ -74,7 +74,7 @@
 
 ## 滑动窗口
 
-当前专题：滑动窗口。1456、209 已由本人确认通过（2026-12-09）。下一题：1004. 最大连续1的个数 III，非 Plus。
+当前专题：滑动窗口。1456、209、1004 已由本人确认通过（2026-12-09）。下一题：76. 最小覆盖子串，非 Plus。
 
 1. **定长窗口**：维护窗口内统计量，理解移入与移出。
    - [x] [643. 子数组最大平均数 I](https://leetcode.cn/problems/maximum-average-subarray-i/)
@@ -82,7 +82,7 @@
 2. **变长窗口**：维护合法窗口，区分求最长与求最短的收缩条件。
    - [x] [209. 长度最小的子数组](https://leetcode.cn/problems/minimum-size-subarray-sum/)
    - [x] [3. 无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters/)
-   - [ ] [1004. 最大连续1的个数 III](https://leetcode.cn/problems/max-consecutive-ones-iii/)
+   - [x] [1004. 最大连续1的个数 III](https://leetcode.cn/problems/max-consecutive-ones-iii/)
    - [x] [904. 水果成篮](https://leetcode.cn/problems/fruit-into-baskets/)
 3. **频次与覆盖**：维护字符计数，区分精确匹配与覆盖要求。
    - [x] [567. 字符串的排列](https://leetcode.cn/problems/permutation-in-string/)
