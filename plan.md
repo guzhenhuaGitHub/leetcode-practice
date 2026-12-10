@@ -74,7 +74,7 @@
 
 ## 滑动窗口
 
-当前专题：滑动窗口。1456、209、1004、76、239 已由本人确认通过（2026-12-09）。下一题：862. 和至少为 K 的最短子数组，非 Plus。
+当前专题非 Plus 题已全部完成。1456、209、1004、76、239 已由本人确认通过（2026-12-09）；862 已由本人确认通过（2026-12-10）。下一专题待选择。
 
 1. **定长窗口**：维护窗口内统计量，理解移入与移出。
    - [x] [643. 子数组最大平均数 I](https://leetcode.cn/problems/maximum-average-subarray-i/)
@@ -90,7 +90,7 @@
    - [x] [76. 最小覆盖子串](https://leetcode.cn/problems/minimum-window-substring/)
 4. **单调队列进阶**：维护窗口极值；结合前缀和处理含负数的最短区间。
    - [x] [239. 滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/)
-   - [ ] [862. 和至少为 K 的最短子数组](https://leetcode.cn/problems/shortest-subarray-with-sum-at-least-k/)
+   - [x] [862. 和至少为 K 的最短子数组](https://leetcode.cn/problems/shortest-subarray-with-sum-at-least-k/)
 
 上述 11 题已核对 leetcode.cn 本人账号状态与 Plus 属性（2026-12-09）：643、3、904、567、438 已通过，其余未通过；全部非 Plus。账号通过不代表仓库已有实现或本地测试通过。
 

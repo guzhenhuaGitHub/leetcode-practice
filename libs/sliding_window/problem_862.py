@@ -30,7 +30,28 @@
 https://leetcode.cn/problems/shortest-subarray-with-sum-at-least-k/
 """
 
+from collections import deque
+from itertools import accumulate
+
 
 class Solution:
     def shortestSubarray(self, nums: list[int], k: int) -> int:
-        pass
+        sums = list(accumulate(nums, initial=0))
+        queue: deque[int] = deque()
+        best = len(nums) + 1
+        for right, _ in enumerate(sums):
+            while queue and sums[right] - sums[queue[0]] >= k:
+                left = queue.popleft()
+                best = min(best, right - left)
+
+            while queue and sums[queue[-1]] >= sums[right]:
+                queue.pop()
+
+            queue.append(right)
+
+        return best if best <= len(nums) else -1
+
+
+if __name__ == "__main__":
+    s = Solution()
+    print(s.shortestSubarray(nums=[1], k=1))
