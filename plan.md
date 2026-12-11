@@ -115,7 +115,7 @@
 
 ## 堆（优先队列）
 
-当前专题：堆（优先队列）。703 已由本人确认通过（2026-12-11）。下一题：373. 查找和最小的 K 对数字，非 Plus。
+当前专题：堆（优先队列）。703、373 已由本人确认通过（2026-12-11）。下一题：295. 数据流的中位数，非 Plus。
 
 1. **基础与 Top K**：维护极值，理解堆大小与候选淘汰。
    - [x] [1046. 最后一块石头的重量](https://leetcode.cn/problems/last-stone-weight/)
@@ -123,7 +123,7 @@
    - [x] [347. 前 K 个高频元素](https://leetcode.cn/problems/top-k-frequent-elements/)
    - [x] [703. 数据流中的第 K 大元素](https://leetcode.cn/problems/kth-largest-element-in-a-stream/)
 2. **多路合并**：维护每路候选，按顺序扩展。
-   - [ ] [373. 查找和最小的 K 对数字](https://leetcode.cn/problems/find-k-pairs-with-smallest-sums/)
+   - [x] [373. 查找和最小的 K 对数字](https://leetcode.cn/problems/find-k-pairs-with-smallest-sums/)
    - [x] [23. 合并 K 个升序链表](https://leetcode.cn/problems/merge-k-sorted-lists/)
    - [x] [632. 最小区间](https://leetcode.cn/problems/smallest-range-covering-elements-from-k-lists/)
 3. **双堆与动态候选**：维护中位数与可选项目。
