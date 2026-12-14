@@ -115,7 +115,7 @@
 
 ## 堆（优先队列）
 
-当前专题：堆（优先队列）。703、373、295 已由本人确认通过（2026-12-11）。下一题：502. IPO，非 Plus。
+当前专题非 Plus 题已全部完成；502 已由本人确认通过（2026-12-14）。下一专题待选择。
 
 1. **基础与 Top K**：维护极值，理解堆大小与候选淘汰。
    - [x] [1046. 最后一块石头的重量](https://leetcode.cn/problems/last-stone-weight/)
@@ -128,6 +128,6 @@
    - [x] [632. 最小区间](https://leetcode.cn/problems/smallest-range-covering-elements-from-k-lists/)
 3. **双堆与动态候选**：维护中位数与可选项目。
    - [x] [295. 数据流的中位数](https://leetcode.cn/problems/find-median-from-data-stream/)
-   - [ ] [502. IPO](https://leetcode.cn/problems/ipo/)
+   - [x] [502. IPO](https://leetcode.cn/problems/ipo/)
 
 上述 9 题已核对 leetcode.cn 本人账号状态与 Plus 属性（2026-12-10）：215、347、23、632 已通过，其余未通过；全部非 Plus。账号通过不代表仓库已有实现或本地测试通过。
