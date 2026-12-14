@@ -115,7 +115,7 @@
 
 ## 堆（优先队列）
 
-当前专题非 Plus 题已全部完成；502 已由本人确认通过（2026-12-14）。下一专题待选择。
+当前专题非 Plus 题已全部完成；502 已由本人确认通过（2026-12-14）。下一专题：贪心。
 
 1. **基础与 Top K**：维护极值，理解堆大小与候选淘汰。
    - [x] [1046. 最后一块石头的重量](https://leetcode.cn/problems/last-stone-weight/)
@@ -131,3 +131,22 @@
    - [x] [502. IPO](https://leetcode.cn/problems/ipo/)
 
 上述 9 题已核对 leetcode.cn 本人账号状态与 Plus 属性（2026-12-10）：215、347、23、632 已通过，其余未通过；全部非 Plus。账号通过不代表仓库已有实现或本地测试通过。
+
+## 贪心
+
+当前专题：贪心。376 已由本人确认通过（2026-12-14）。下一题：738. 单调递增的数字，非 Plus。
+
+1. **局部选择与正确性**：练习候选替换、数字调整与全局约束。
+   - [x] [376. 摆动序列](https://leetcode.cn/problems/wiggle-subsequence/)
+   - [ ] [738. 单调递增的数字](https://leetcode.cn/problems/monotone-increasing-digits/)
+   - [ ] [134. 加油站](https://leetcode.cn/problems/gas-station/)
+   - [ ] [135. 分发糖果](https://leetcode.cn/problems/candy/)
+2. **区间选择与覆盖**：练习区间取舍与覆盖范围扩展。
+   - [ ] [435. 无重叠区间](https://leetcode.cn/problems/non-overlapping-intervals/)
+   - [ ] [1024. 视频拼接](https://leetcode.cn/problems/video-stitching/)
+3. **调度与候选替换**：结合频次、堆与资源约束选择项目。
+   - [ ] [621. 任务调度器](https://leetcode.cn/problems/task-scheduler/)
+   - [ ] [871. 最低加油次数](https://leetcode.cn/problems/minimum-number-of-refueling-stops/)
+   - [ ] [630. 课程表 III](https://leetcode.cn/problems/course-schedule-iii/)
+
+2026-12-14 制定计划时已批量核对本人账号：上述 9 题均未 AC（`status = null`），全部非 Plus；已 AC 的候选题未纳入计划。
