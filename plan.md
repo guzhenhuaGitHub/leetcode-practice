@@ -134,11 +134,11 @@
 
 ## 贪心
 
-当前专题：贪心。376 已由本人确认通过（2026-12-14）。下一题：738. 单调递增的数字，非 Plus。
+当前专题：贪心。738 已由本人确认通过（2026-12-14）。下一题：134. 加油站，非 Plus。
 
 1. **局部选择与正确性**：练习候选替换、数字调整与全局约束。
    - [x] [376. 摆动序列](https://leetcode.cn/problems/wiggle-subsequence/)
-   - [ ] [738. 单调递增的数字](https://leetcode.cn/problems/monotone-increasing-digits/)
+   - [x] [738. 单调递增的数字](https://leetcode.cn/problems/monotone-increasing-digits/)
    - [ ] [134. 加油站](https://leetcode.cn/problems/gas-station/)
    - [ ] [135. 分发糖果](https://leetcode.cn/problems/candy/)
 2. **区间选择与覆盖**：练习区间取舍与覆盖范围扩展。
