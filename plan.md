@@ -134,7 +134,7 @@
 
 ## 贪心
 
-当前专题：贪心。435 已由本人确认通过（2026-12-14）。下一题：1024. 视频拼接，非 Plus。
+当前专题：贪心。1024 已由本人确认通过（2026-12-15）。下一题：621. 任务调度器，非 Plus。
 
 1. **局部选择与正确性**：练习候选替换、数字调整与全局约束。
    - [x] [376. 摆动序列](https://leetcode.cn/problems/wiggle-subsequence/)
@@ -143,7 +143,7 @@
    - [x] [135. 分发糖果](https://leetcode.cn/problems/candy/)
 2. **区间选择与覆盖**：练习区间取舍与覆盖范围扩展。
    - [x] [435. 无重叠区间](https://leetcode.cn/problems/non-overlapping-intervals/)
-   - [ ] [1024. 视频拼接](https://leetcode.cn/problems/video-stitching/)
+   - [x] [1024. 视频拼接](https://leetcode.cn/problems/video-stitching/)
 3. **调度与候选替换**：结合频次、堆与资源约束选择项目。
    - [ ] [621. 任务调度器](https://leetcode.cn/problems/task-scheduler/)
    - [ ] [871. 最低加油次数](https://leetcode.cn/problems/minimum-number-of-refueling-stops/)
