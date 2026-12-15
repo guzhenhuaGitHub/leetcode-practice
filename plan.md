@@ -134,7 +134,7 @@
 
 ## 贪心
 
-当前专题：贪心。1024 已由本人确认通过（2026-12-15）。下一题：621. 任务调度器，非 Plus。
+当前专题：贪心。621 已由本人确认通过（2026-12-15）。下一题：871. 最低加油次数，非 Plus。
 
 1. **局部选择与正确性**：练习候选替换、数字调整与全局约束。
    - [x] [376. 摆动序列](https://leetcode.cn/problems/wiggle-subsequence/)
@@ -145,7 +145,7 @@
    - [x] [435. 无重叠区间](https://leetcode.cn/problems/non-overlapping-intervals/)
    - [x] [1024. 视频拼接](https://leetcode.cn/problems/video-stitching/)
 3. **调度与候选替换**：结合频次、堆与资源约束选择项目。
-   - [ ] [621. 任务调度器](https://leetcode.cn/problems/task-scheduler/)
+   - [x] [621. 任务调度器](https://leetcode.cn/problems/task-scheduler/)
    - [ ] [871. 最低加油次数](https://leetcode.cn/problems/minimum-number-of-refueling-stops/)
    - [ ] [630. 课程表 III](https://leetcode.cn/problems/course-schedule-iii/)
 
