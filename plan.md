@@ -153,11 +153,11 @@
 
 ## 动态规划
 
-当前专题：动态规划。213 已提交通过（2026-12-15）。下一题：518. 零钱兑换 II，非 Plus。
+当前专题：动态规划。518 已提交通过（2026-12-16）。下一题：139. 单词拆分，非 Plus。
 
 1. **线性状态与计数**：练习环形约束、组合计数与序列分割。
    - [x] [213. 打家劫舍 II](https://leetcode.cn/problems/house-robber-ii/)
-   - [ ] [518. 零钱兑换 II](https://leetcode.cn/problems/coin-change-ii/)
+   - [x] [518. 零钱兑换 II](https://leetcode.cn/problems/coin-change-ii/)
    - [ ] [139. 单词拆分](https://leetcode.cn/problems/word-break/)
 2. **路径与子序列**：练习二维状态与最优方案计数。
    - [ ] [931. 下降路径最小和](https://leetcode.cn/problems/minimum-falling-path-sum/)
