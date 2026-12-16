@@ -153,14 +153,14 @@
 
 ## 动态规划
 
-当前专题：动态规划。139 已提交通过（2026-12-16）。下一题：931. 下降路径最小和，非 Plus。
+当前专题：动态规划。931 已提交通过（2026-12-16）。下一题：673. 最长递增子序列的个数，非 Plus。
 
 1. **线性状态与计数**：练习环形约束、组合计数与序列分割。
    - [x] [213. 打家劫舍 II](https://leetcode.cn/problems/house-robber-ii/)
    - [x] [518. 零钱兑换 II](https://leetcode.cn/problems/coin-change-ii/)
    - [x] [139. 单词拆分](https://leetcode.cn/problems/word-break/)
 2. **路径与子序列**：练习二维状态与最优方案计数。
-   - [ ] [931. 下降路径最小和](https://leetcode.cn/problems/minimum-falling-path-sum/)
+   - [x] [931. 下降路径最小和](https://leetcode.cn/problems/minimum-falling-path-sum/)
    - [ ] [673. 最长递增子序列的个数](https://leetcode.cn/problems/number-of-longest-increasing-subsequence/)
    - [ ] [1143. 最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/)
 3. **字符串状态转移**：练习编辑操作与交错匹配。
