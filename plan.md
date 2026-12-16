@@ -153,7 +153,7 @@
 
 ## 动态规划
 
-当前专题：动态规划。1143 已提交通过（2026-12-16）。下一题：72. 编辑距离，非 Plus。
+当前专题：动态规划。72 已提交通过（2026-12-16）。下一题：97. 交错字符串，非 Plus。
 
 1. **线性状态与计数**：练习环形约束、组合计数与序列分割。
    - [x] [213. 打家劫舍 II](https://leetcode.cn/problems/house-robber-ii/)
@@ -164,7 +164,7 @@
    - [x] [673. 最长递增子序列的个数](https://leetcode.cn/problems/number-of-longest-increasing-subsequence/)
    - [x] [1143. 最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/)
 3. **字符串状态转移**：练习编辑操作与交错匹配。
-   - [ ] [72. 编辑距离](https://leetcode.cn/problems/edit-distance/)
+   - [x] [72. 编辑距离](https://leetcode.cn/problems/edit-distance/)
    - [ ] [97. 交错字符串](https://leetcode.cn/problems/interleaving-string/)
 
 2026-12-15 已批量核对 25 道候选题的本人账号状态及 Plus 属性；以上 8 题均未 AC（`status = null`）、非 Plus，其余已 AC 候选未纳入。
