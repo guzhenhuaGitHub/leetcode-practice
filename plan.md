@@ -153,7 +153,7 @@
 
 ## 动态规划
 
-当前专题非 Plus 题已全部完成；97 已提交通过（2026-12-16）。下一专题待选择。
+当前专题非 Plus 题已全部完成；97 已提交通过（2026-12-16）。下一专题：回溯。
 
 1. **线性状态与计数**：练习环形约束、组合计数与序列分割。
    - [x] [213. 打家劫舍 II](https://leetcode.cn/problems/house-robber-ii/)
@@ -168,3 +168,21 @@
    - [x] [97. 交错字符串](https://leetcode.cn/problems/interleaving-string/)
 
 2026-12-15 已批量核对 25 道候选题的本人账号状态及 Plus 属性；以上 8 题均未 AC（`status = null`）、非 Plus，其余已 AC 候选未纳入。
+
+## 回溯
+
+当前专题：回溯。1239 已提交通过（2026-12-16）。下一题：784. 字母大小写全排列，非 Plus。
+
+1. **选择与剪枝**：练习子集选择、候选冲突与分支枚举。
+   - [x] [1239. 串联字符串的最大长度](https://leetcode.cn/problems/maximum-length-of-a-concatenated-string-with-unique-characters/)
+   - [ ] [784. 字母大小写全排列](https://leetcode.cn/problems/letter-case-permutation/)
+   - [ ] [2597. 美丽子集的数目](https://leetcode.cn/problems/the-number-of-beautiful-subsets/)
+2. **切分与分配**：练习唯一性约束、对称剪枝与最优方案。
+   - [ ] [1593. 拆分字符串使唯一子字符串的数目最大](https://leetcode.cn/problems/split-a-string-into-the-max-number-of-unique-substrings/)
+   - [ ] [473. 火柴拼正方形](https://leetcode.cn/problems/matchsticks-to-square/)
+   - [ ] [698. 划分为k个相等的子集](https://leetcode.cn/problems/partition-to-k-equal-sum-subsets/)
+   - [ ] [2305. 公平分发饼干](https://leetcode.cn/problems/fair-distribution-of-cookies/)
+3. **约束搜索**：练习候选排除与状态恢复。
+   - [ ] [37. 解数独](https://leetcode.cn/problems/sudoku-solver/)
+
+2026-12-16 已查询 26 道候选题；以上 8 题均确认未 AC（`status = null`）、非 Plus。17 道已 AC 候选排除；另一个候选查询结果为空，未纳入。
