@@ -171,7 +171,7 @@
 
 ## 回溯
 
-当前专题：回溯。473 已提交通过（2026-12-17）。下一题：698. 划分为k个相等的子集，非 Plus。
+当前专题：回溯。698 已提交通过（2026-12-17）。下一题：2305. 公平分发饼干，非 Plus。
 
 1. **选择与剪枝**：练习子集选择、候选冲突与分支枚举。
    - [x] [1239. 串联字符串的最大长度](https://leetcode.cn/problems/maximum-length-of-a-concatenated-string-with-unique-characters/)
@@ -180,7 +180,7 @@
 2. **切分与分配**：练习唯一性约束、对称剪枝与最优方案。
    - [x] [1593. 拆分字符串使唯一子字符串的数目最大](https://leetcode.cn/problems/split-a-string-into-the-max-number-of-unique-substrings/)
    - [x] [473. 火柴拼正方形](https://leetcode.cn/problems/matchsticks-to-square/)
-   - [ ] [698. 划分为k个相等的子集](https://leetcode.cn/problems/partition-to-k-equal-sum-subsets/)
+   - [x] [698. 划分为k个相等的子集](https://leetcode.cn/problems/partition-to-k-equal-sum-subsets/)
    - [ ] [2305. 公平分发饼干](https://leetcode.cn/problems/fair-distribution-of-cookies/)
 3. **约束搜索**：练习候选排除与状态恢复。
    - [ ] [37. 解数独](https://leetcode.cn/problems/sudoku-solver/)
