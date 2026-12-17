@@ -171,12 +171,12 @@
 
 ## 回溯
 
-当前专题：回溯。784 已提交通过（2026-12-16）。下一题：2597. 美丽子集的数目，非 Plus。
+当前专题：回溯。2597 已提交通过（2026-12-17）。下一题：1593. 拆分字符串使唯一子字符串的数目最大，非 Plus。
 
 1. **选择与剪枝**：练习子集选择、候选冲突与分支枚举。
    - [x] [1239. 串联字符串的最大长度](https://leetcode.cn/problems/maximum-length-of-a-concatenated-string-with-unique-characters/)
    - [x] [784. 字母大小写全排列](https://leetcode.cn/problems/letter-case-permutation/)
-   - [ ] [2597. 美丽子集的数目](https://leetcode.cn/problems/the-number-of-beautiful-subsets/)
+   - [x] [2597. 美丽子集的数目](https://leetcode.cn/problems/the-number-of-beautiful-subsets/)
 2. **切分与分配**：练习唯一性约束、对称剪枝与最优方案。
    - [ ] [1593. 拆分字符串使唯一子字符串的数目最大](https://leetcode.cn/problems/split-a-string-into-the-max-number-of-unique-substrings/)
    - [ ] [473. 火柴拼正方形](https://leetcode.cn/problems/matchsticks-to-square/)
