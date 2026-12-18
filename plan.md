@@ -189,14 +189,14 @@
 
 ## 二叉树
 
-当前专题：二叉树。687 已提交通过（2026-12-18）。下一题：199. 二叉树的右视图，非 Plus。
+当前专题：二叉树。199 已提交通过（2026-12-18）。下一题：103. 二叉树的锯齿形层序遍历，非 Plus。
 
 1. **递归与子树信息**：练习路径回溯、沿途状态传递与子树结果合并。
    - [x] [113. 路径总和 II](https://leetcode.cn/problems/path-sum-ii/)
    - [x] [129. 求根节点到叶节点数字之和](https://leetcode.cn/problems/sum-root-to-leaf-numbers/)
    - [x] [687. 最长同值路径](https://leetcode.cn/problems/longest-univalue-path/)
 2. **层序遍历**：练习逐层处理、遍历顺序与完全二叉树判定。
-   - [ ] [199. 二叉树的右视图](https://leetcode.cn/problems/binary-tree-right-side-view/)
+   - [x] [199. 二叉树的右视图](https://leetcode.cn/problems/binary-tree-right-side-view/)
    - [ ] [103. 二叉树的锯齿形层序遍历](https://leetcode.cn/problems/binary-tree-zigzag-level-order-traversal/)
    - [ ] [958. 二叉树的完全性检验](https://leetcode.cn/problems/check-completeness-of-a-binary-tree/)
 3. **二叉搜索树与综合递归**：练习有序性、结构修改、公共祖先与跨子树路径；124 为困难题，最后练习。
