@@ -16,7 +16,9 @@ let closed = false, clock = 0, checks = 0;
 const originalTimeout = globalThis.setTimeout;
 Date.now = () => clock;
 globalThis.setTimeout = (fn, ms) => {
-    if (ms <= 1000 || config.scenario === 'submit-timeout') {
+    if (ms <= 1000 || config.scenario === 'submit-timeout'
+        || (config.scenario === 'check-request-timeout'
+            && calls.some(call => call.path.endsWith('/submit/')))) {
         clock += ms;
         return originalTimeout(fn, 0);
     }
@@ -47,7 +49,15 @@ globalThis.fetch = async (path, options) => {
     } else {
         checks++;
         if (config.scenario === 'check-network-error') throw new TypeError('Check unavailable');
-        if (config.scenario === 'timeout' || checks <= config.pending) {
+        if (config.scenario === 'check-request-timeout'
+            || (config.scenario === 'deadline-request-timeout' && checks > 1)) {
+            return await new Promise((resolve, reject) => options.signal.addEventListener('abort',
+                () => reject(new Error('Request aborted')), {once: true}));
+        }
+        if (config.scenario === 'deadline-request-timeout') clock = 58_500;
+        if (config.scenario === 'deadline-result') clock = 60_000;
+        if (['timeout', 'deadline-request-timeout'].includes(config.scenario)
+            || checks <= config.pending) {
             data = {state: 'PENDING', finished: false};
         } else if (config.scenario === 'judge-failure') {
             data = {state: 'FAILURE', finished: false};
@@ -64,7 +74,10 @@ globalThis.fetch = async (path, options) => {
 const tab = {
     run: async (fn, options) => fn({page: {goto: async () => {}}}, ...options.args),
     evaluate: async code => eval(code),
-    close: async () => {closed = true;},
+    close: async () => {
+        closed = true;
+        if (config.cleanupFailure) throw new Error('Close unavailable');
+    },
 };
 const browser = {open: async () => tab};
 let result, error;
@@ -72,7 +85,8 @@ try {
     result = await submitLeetCodeProblem(browser, config.slug, config.path);
 } catch (caught) {
     error = {message: caught.message, submissionId: caught.submissionId,
-        url: caught.url, submissionAttempted: caught.submissionAttempted};
+        url: caught.url, submissionAttempted: caught.submissionAttempted,
+        cleanupWarning: caught.cleanupWarning};
 }
 console.log(JSON.stringify({result, error, calls, closed}));
 """
@@ -84,6 +98,7 @@ def run_submission(
     scenario: str = "accepted",
     submission_id: int = 763920818,
     pending: int = 0,
+    cleanup_failure: bool = False,
 ) -> dict[str, Any]:
     with TemporaryDirectory() as directory:
         path = Path(directory) / "problem_871.py"
@@ -95,6 +110,7 @@ def run_submission(
                     "scenario": scenario,
                     "id": submission_id,
                     "pending": pending,
+                    "cleanupFailure": cleanup_failure,
                     "slug": "minimum-number-of-refueling-stops",
                     "path": str(path),
                 }
@@ -193,6 +209,7 @@ SCENARIOS = [
     "accepted", "wrong-answer", "compile-error", "judge-failure", "timeout",
     "logged-out", "wrong-question", "unsupported-language", "no-csrf",
     "rate-limited", "missing-id", "submit-network-error", "submit-timeout", "check-network-error",
+    "deadline-request-timeout", "check-request-timeout", "deadline-result",
 ]
 
 
@@ -212,6 +229,9 @@ SCENARIOS = [
 @example(scenario="submit-network-error", submission_id=1)
 @example(scenario="submit-timeout", submission_id=1)
 @example(scenario="check-network-error", submission_id=2**53 - 1)
+@example(scenario="deadline-request-timeout", submission_id=1)
+@example(scenario="check-request-timeout", submission_id=1)
+@example(scenario="deadline-result", submission_id=1)
 def test_submission_reports_verdict_without_replaying_requests(
     scenario: str, submission_id: int
 ) -> None:
@@ -221,13 +241,18 @@ def test_submission_reports_verdict_without_replaying_requests(
     before_submit = {"logged-out", "wrong-question", "unsupported-language", "no-csrf"}
     assert len(submissions) == (0 if scenario in before_submit else 1)
     assert output["closed"]
-    if scenario in {"accepted", "wrong-answer", "compile-error", "judge-failure", "timeout"}:
+    if scenario in {
+        "accepted", "wrong-answer", "compile-error", "judge-failure", "timeout",
+        "deadline-request-timeout", "deadline-result",
+    }:
         result = output["result"]
         assert result["submission_id"] == str(submission_id)
         assert result["url"] == f"https://leetcode.cn/submissions/detail/{submission_id}/"
-        if scenario == "timeout":
+        if scenario in {"timeout", "deadline-request-timeout", "deadline-result"}:
             assert result["timedOut"] is True
-            assert result["finished"] is False
+            assert result["finished"] is (scenario == "deadline-result")
+            if scenario == "deadline-result":
+                assert result["status_msg"] == "Accepted"
         elif scenario == "judge-failure":
             assert result["state"] == "FAILURE"
         else:
@@ -237,8 +262,52 @@ def test_submission_reports_verdict_without_replaying_requests(
             assert result["status_msg"] == verdict
     else:
         assert output["error"]["message"]
-        if scenario == "check-network-error":
+        if scenario in {"check-network-error", "check-request-timeout"}:
             assert output["error"]["submissionId"] == str(submission_id)
             assert str(submission_id) in output["error"]["message"]
         elif scenario in {"rate-limited", "missing-id", "submit-network-error", "submit-timeout"}:
             assert output["error"]["submissionAttempted"] is True
+
+
+@settings(max_examples=100, derandomize=True)
+@given(
+    scenario=st.sampled_from([
+        "accepted", "wrong-answer", "timeout", "logged-out", "check-network-error",
+    ]),
+    submission_id=st.integers(1, 2**53 - 1),
+)
+@example(scenario="accepted", submission_id=1)
+@example(scenario="wrong-answer", submission_id=1)
+@example(scenario="timeout", submission_id=1)
+@example(scenario="logged-out", submission_id=1)
+@example(scenario="check-network-error", submission_id=1)
+def test_cleanup_failure_preserves_submission_outcome(scenario: str, submission_id: int) -> None:
+    output = run_submission(
+        "class Solution:\n    pass\n", scenario=scenario,
+        submission_id=submission_id, cleanup_failure=True,
+    )
+    submissions = [call for call in output["calls"] if call["path"].endswith("/submit/")]
+    assert len(submissions) == (0 if scenario == "logged-out" else 1)
+    assert output["closed"]
+    if scenario in {"accepted", "wrong-answer", "timeout"}:
+        assert "error" not in output
+        result = output["result"]
+        assert result["submission_id"] == str(submission_id)
+        assert result["url"] == f"https://leetcode.cn/submissions/detail/{submission_id}/"
+        if scenario == "timeout":
+            assert result["timedOut"] is True
+            assert result["finished"] is False
+        else:
+            assert result["finished"] is True
+            assert result["status_msg"] == (
+                "Accepted" if scenario == "accepted" else "Wrong Answer"
+            )
+        assert "Close unavailable" in result["cleanupWarning"]
+    else:
+        error = output["error"]
+        expected_message = "未登录" if scenario == "logged-out" else "Check unavailable"
+        assert expected_message in error["message"]
+        assert "Close unavailable" in error["cleanupWarning"]
+        if scenario == "check-network-error":
+            assert error["submissionId"] == str(submission_id)
+            assert error["submissionAttempted"] is True

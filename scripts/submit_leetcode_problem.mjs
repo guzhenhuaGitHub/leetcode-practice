@@ -72,6 +72,7 @@ export async function submitLeetCodeProblem(browser, slug, sourcePath) {
     });
     const tab = await browser.open({ name: `problem-submit-${slug}`, app: 'relay' });
     let attempted = false, submissionId, submissionUrl;
+    let outcome, failure;
     try {
         try {
             await tab.run(async ({ page }, url) => {
@@ -111,19 +112,34 @@ export async function submitLeetCodeProblem(browser, slug, sourcePath) {
             while (true) {
                 const remaining = deadline - Date.now();
                 if (remaining <= 0) {
-                    return { ...result, submission_id: submissionId, url: submissionUrl, timedOut: true };
+                    return outcome = { ...result, submission_id: submissionId, url: submissionUrl, timedOut: true };
                 }
-                result = await request(tab,
-                    `/submissions/detail/${encodeURIComponent(submissionId)}/v2/check/`,
-                    undefined, Math.min(10_000, remaining));
+                try {
+                    result = await request(tab,
+                        `/submissions/detail/${encodeURIComponent(submissionId)}/v2/check/`,
+                        undefined, Math.min(10_000, remaining));
+                } catch (error) {
+                    if (Date.now() < deadline) throw error;
+                    continue;
+                }
+                if (Date.now() >= deadline) continue;
                 if (result.finished === true || ['FAILURE', 'REVOKED'].includes(result.state)) {
-                    return { ...result, submission_id: submissionId, url: submissionUrl, timedOut: false };
+                    return outcome = { ...result, submission_id: submissionId, url: submissionUrl, timedOut: false };
                 }
                 await new Promise(resolve => setTimeout(resolve,
                     Math.min(1000, Math.max(0, deadline - Date.now()))));
             }
+        } catch (error) {
+            failure = error;
+            throw error;
         } finally {
-            await tab.close();
+            try {
+                await tab.close();
+            } catch (error) {
+                const warning = `标签清理失败：${error.message}`;
+                if (failure) failure.cleanupWarning = warning;
+                else outcome.cleanupWarning = warning;
+            }
         }
     } catch (error) {
         if (attempted) {

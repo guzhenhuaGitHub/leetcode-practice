@@ -5,19 +5,26 @@ export async function readLeetCodeProblem(browser, slug) {
     }
     const url = `https://leetcode.cn/problems/${slug}/`;
     const tab = await browser.open({ name: `problem-source-${slug}`, url, app: "relay" });
+    let outcome, failure;
     try {
         const query = `{ question(titleSlug: ${JSON.stringify(slug)}) {
             questionFrontendId translatedTitle translatedContent difficulty isPaidOnly hints
             codeSnippets { langSlug code }
         } }`;
         const result = await tab.evaluate(`(async () => {
-            const response = await fetch('/graphql/', {
-                method: 'POST', credentials: 'same-origin',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ query: ${JSON.stringify(query)} })
-            });
-            if (!response.ok) throw new Error('GraphQL HTTP ' + response.status);
-            return response.json();
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 10_000);
+            try {
+                const response = await fetch('/graphql/', {
+                    method: 'POST', credentials: 'same-origin', signal: controller.signal,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: ${JSON.stringify(query)} })
+                });
+                if (!response.ok) throw new Error('GraphQL HTTP ' + response.status);
+                return await response.json();
+            } finally {
+                clearTimeout(timer);
+            }
         })()`);
         if (result.errors?.length) throw new Error(JSON.stringify(result.errors));
         const question = result.data?.question;
@@ -44,13 +51,22 @@ export async function readLeetCodeProblem(browser, slug) {
             }
             hints.push(hint);
         }
-        return {
+        return outcome = {
             id: question.questionFrontendId, title: question.translatedTitle, url,
             statementHtml: question.translatedContent,
             hints, pythonTemplate, difficulty, isPaidOnly: question.isPaidOnly,
         };
+    } catch (error) {
+        failure = error;
+        throw error;
     } finally {
-        await tab.close();
+        try {
+            await tab.close();
+        } catch (error) {
+            const warning = `标签清理失败：${error.message}`;
+            if (failure) failure.cleanupWarning = warning;
+            else outcome.cleanupWarning = warning;
+        }
     }
 }
 
