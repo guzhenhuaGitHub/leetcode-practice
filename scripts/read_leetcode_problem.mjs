@@ -7,7 +7,7 @@ export async function readLeetCodeProblem(browser, slug) {
     const tab = await browser.open({ name: `problem-source-${slug}`, url, app: "relay" });
     try {
         const query = `{ question(titleSlug: ${JSON.stringify(slug)}) {
-            questionFrontendId translatedTitle translatedContent isPaidOnly hints
+            questionFrontendId translatedTitle translatedContent difficulty isPaidOnly hints
             codeSnippets { langSlug code }
         } }`;
         const result = await tab.evaluate(`(async () => {
@@ -22,10 +22,13 @@ export async function readLeetCodeProblem(browser, slug) {
         if (result.errors?.length) throw new Error(JSON.stringify(result.errors));
         const question = result.data?.question;
         const pythonTemplate = question?.codeSnippets?.find(x => x.langSlug === "python3")?.code;
+        const difficulty = new Map([
+            ["Easy", "简单"], ["Medium", "中等"], ["Hard", "困难"],
+        ]).get(question?.difficulty);
         if (!question?.questionFrontendId || !question.translatedTitle ||
             !question.translatedContent || typeof question.isPaidOnly !== "boolean" ||
-            !Array.isArray(question.hints) || !pythonTemplate) {
-            throw new Error("源缺失：题面、提示字段或 Python3 模板不完整");
+            !Array.isArray(question.hints) || !pythonTemplate || !difficulty) {
+            throw new Error("源缺失：题面、难度、提示字段或 Python3 模板不完整");
         }
         const hints = [];
         for (let index = 1; index <= question.hints.length; index++) {
@@ -44,7 +47,7 @@ export async function readLeetCodeProblem(browser, slug) {
         return {
             id: question.questionFrontendId, title: question.translatedTitle, url,
             statementHtml: question.translatedContent,
-            hints, pythonTemplate, isPaidOnly: question.isPaidOnly,
+            hints, pythonTemplate, difficulty, isPaidOnly: question.isPaidOnly,
         };
     } finally {
         await tab.close();

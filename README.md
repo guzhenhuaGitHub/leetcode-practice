@@ -31,11 +31,27 @@ const problem = await readLeetCodeProblem(browser, "range-module");
 console.log(problem);
 ```
 
-参数为中国站题目链接中的 slug。结果包含题号、中文标题、官方中文题面 HTML（含示例与约束）、按顺序排列的官方中文解题提示、Python3 初始模板和 Plus 属性。
+参数为中国站题目链接中的 slug。结果包含题号、中文标题、官方中文题面 HTML（含示例与约束）、按顺序排列的官方中文解题提示、Python3 初始模板、中文难度 `difficulty`（简单／中等／困难）和 Plus 属性。难度缺失或无法识别时报告“源缺失”。
 
 脚本只读，不生成文件、不提交代码、不查询本人答题状态；结束时关闭自己创建的标签。中文提示从题页读取，不翻译英文提示；资料不完整时报告“源缺失”，不返回猜测内容。页面结构变化可能使提示提取失败。
 
 此脚本依赖 OMP 提供的 `browser`，不能直接用 Node 或 uv 运行；不新增项目依赖。
+
+## 提交判题
+
+仅在明确授权提交后，在仓库根目录的 OMP JavaScript Eval 中调用：
+
+```javascript
+const { submitLeetCodeProblem } = await import(`${process.cwd()}/scripts/submit_leetcode_problem.mjs`);
+const result = await submitLeetCodeProblem(browser, "minimum-number-of-refueling-stops", "libs/greedy/problem_871.py");
+console.log(result);
+```
+
+三个参数分别为 OMP 的 `browser`、题目 slug 和 Python 文件路径。脚本复用 Chrome Relay 登录态，通过 `uv run python` 的 AST 提取代码，删除文件头题面文档字符串和整个顶层 `if __name__ == "__main__":` 块；不执行或修改源文件，保留必要导入、辅助类和题目类。
+
+提交前核对登录态、文件题号与目标题目及 Python3 支持。只发送一次提交请求，取得 ID 后查询该次判题；返回官方结果字段及 `submission_id`、详情 `url`、`timedOut`。只有最终 `status_msg = "Accepted"` 才算通过，HTTP 200 不等于 AC。
+
+判题最多等待 60 秒，超时返回最近状态和 `timedOut: true`。网络错误抛出异常；取得 ID 后的异常携带 `submissionId` 和 `url`，提交响应不明时须核对记录，不得直接重跑。接口变动时报错，不猜测新接口或自动重投；脚本关闭自有标签，不更新练习计划。
 
 ## 在 VS Code 中使用 Pylance
 
