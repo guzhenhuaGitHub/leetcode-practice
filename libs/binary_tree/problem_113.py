@@ -28,7 +28,7 @@ https://assets.leetcode.com/uploads/2021/01/18/pathsum2.jpg
 https://leetcode.cn/problems/path-sum-ii/
 """
 
-from __future__ import annotations
+from enum import Enum, auto
 
 from libs.binary_tree.tree_node import TreeNode
 
@@ -40,8 +40,39 @@ from libs.binary_tree.tree_node import TreeNode
 #         self.left = left
 #         self.right = right
 class Solution:
+    class Event(Enum):
+        ENTER, LEAVE = auto(), auto()
+
     def pathSum(self, root: TreeNode | None, targetSum: int) -> list[list[int]]:
-        pass
+        node = root
+        if not node:
+            return []
+
+        path, path_sum = [], 0
+        events = [(node, Solution.Event.ENTER)]
+        res = []
+
+        while events:
+            node, event = events.pop()
+
+            match event:
+                case Solution.Event.ENTER:
+                    events.append((node, Solution.Event.LEAVE))
+                    path.append(node.val)
+                    path_sum += node.val
+                    if not node.left and not node.right:
+                        if path_sum == targetSum:
+                            res.append(path.copy())
+                        continue
+                    if node.right:
+                        events.append((node.right, Solution.Event.ENTER))
+                    if node.left:
+                        events.append((node.left, Solution.Event.ENTER))
+                case Solution.Event.LEAVE:
+                    path.pop()
+                    path_sum -= node.val
+
+        return res
 
 
 if __name__ == "__main__":
@@ -51,6 +82,8 @@ if __name__ == "__main__":
         ([5, 4, 8, 11, None, 13, 4, 7, 2, None, None, 5, 1], 22),  # [[5,4,11,2],[5,8,4,5]]
         ([1, 2, 3], 5),  # []
         ([1, 2], 0),  # []
+        ([1, 2], 1),  # []
+        ([0, 0, 0], 0),  # [[0,0],[0,0]]
     ]
     for values, target in cases:
         root = TreeNode(values[0]) if values[0] is not None else None
