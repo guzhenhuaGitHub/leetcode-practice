@@ -35,7 +35,27 @@ from libs.binary_tree.tree_node import TreeNode
 #         self.right = right
 class Solution:
     def zigzagLevelOrder(self, root: TreeNode | None) -> list[list[int]]:
-        pass
+        if not root:
+            return []
+
+        nodes = [root]
+        res = []
+        left_to_right = True
+        while nodes:
+            vals = []
+            next_nodes = []
+            for node in nodes:
+                vals.append(node.val)
+                if node.left:
+                    next_nodes.append(node.left)
+                if node.right:
+                    next_nodes.append(node.right)
+            if not left_to_right:
+                vals.reverse()
+            res.append(vals)
+            nodes = next_nodes
+            left_to_right ^= True
+        return res
 
 
 if __name__ == "__main__":
