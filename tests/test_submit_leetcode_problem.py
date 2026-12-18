@@ -155,6 +155,40 @@ def test_submission_preserves_solution_without_local_entrypoint(
     assert output["closed"]
 
 
+@settings(max_examples=100, derandomize=True)
+@given(value=st.integers(-1000, 1000), multiline=st.booleans(), inline=st.booleans())
+@example(value=-1000, multiline=True, inline=False)
+@example(value=1000, multiline=False, inline=True)
+def test_submission_uses_injected_tree_node(value: int, multiline: bool, inline: bool) -> None:
+    from libs.binary_tree.tree_node import TreeNode
+
+    tree_import = (
+        "from libs.binary_tree.tree_node import (\n    TreeNode,\n)"
+        if multiline else "from libs.binary_tree.tree_node import TreeNode"
+    )
+    separator = "; " if inline and not multiline else "\n"
+    source = (
+        tree_import + separator + "from collections import Counter\n"
+        "class Solution:\n"
+        "    def make(self, value):\n"
+        "        return TreeNode(Counter([value])[value], TreeNode(value))\n"
+    )
+    output = run_submission(source)
+    requests = [call for call in output["calls"] if call["path"].endswith("/submit/")]
+
+    class RuntimeNode(TreeNode):
+        pass
+
+    namespace: dict[str, Any] = {"TreeNode": RuntimeNode}
+    exec(requests[0]["body"]["typed_code"], namespace)
+    root = namespace["Solution"]().make(value)
+    assert isinstance(root, RuntimeNode)
+    assert isinstance(root.left, RuntimeNode)
+    assert root.val == 1
+    assert root.left.val == value
+    assert root.right is None
+
+
 SCENARIOS = [
     "accepted", "wrong-answer", "compile-error", "judge-failure", "timeout",
     "logged-out", "wrong-question", "unsupported-language", "no-csrf",

@@ -37,6 +37,8 @@ console.log(problem);
 
 此脚本依赖 OMP 提供的 `browser`，不能直接用 Node 或 uv 运行；不新增项目依赖。
 
+建题时原样保留官方 Python 模板及其注释、节点定义注释和方法文档字符串；仅补充本地运行所需的导入、缺失的类型注解与空方法的 `pass`，完整规则见 `AGENTS.md`。对于题目已提供 `TreeNode` 的二叉树题，本地运行与测试使用 `libs/binary_tree/tree_node.py` 中的同接口支持实现，题目文件独立导入该类型，不重复定义实际的节点类。
+
 ## 提交判题
 
 仅在明确授权提交后，在仓库根目录的 OMP JavaScript Eval 中调用：
@@ -47,7 +49,9 @@ const result = await submitLeetCodeProblem(browser, "minimum-number-of-refueling
 console.log(result);
 ```
 
-三个参数分别为 OMP 的 `browser`、题目 slug 和 Python 文件路径。脚本复用 Chrome Relay 登录态，通过 `uv run python` 的 AST 提取代码，删除文件头题面文档字符串和整个顶层 `if __name__ == "__main__":` 块；不执行或修改源文件，保留必要导入、辅助类和题目类。
+三个参数分别为 OMP 的 `browser`、题目 slug 和 Python 文件路径。脚本复用 Chrome Relay 登录态，通过 `uv run python` 的 AST 提取代码，删除文件头题面文档字符串和整个顶层 `if __name__ == "__main__":` 块；不执行或修改源文件，保留官方模板注释、其他必要导入、辅助类和题目类。
+
+脚本另外剥离顶层独立的 `from libs.binary_tree.tree_node import TreeNode` 导入，不提交本地支持模块；此时提交代码依赖目标题目的运行环境提供 `TreeNode`。这是本地支持与线上类型之间的切换，不删除官方模板中的节点定义注释，也不处理任意写法的导入。
 
 提交前核对登录态、文件题号与目标题目及 Python3 支持。只发送一次提交请求，取得 ID 后查询该次判题；返回官方结果字段及 `submission_id`、详情 `url`、`timedOut`。只有最终 `status_msg = "Accepted"` 才算通过，HTTP 200 不等于 AC。
 

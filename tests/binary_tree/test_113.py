@@ -3,7 +3,8 @@ from collections import Counter
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
-from libs.binary_tree.problem_113 import Solution, TreeNode
+from libs.binary_tree.problem_113 import Solution
+from libs.binary_tree.tree_node import TreeNode
 
 Record = tuple[int, int, bool]
 

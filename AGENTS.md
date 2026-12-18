@@ -27,7 +27,8 @@ Python 力扣中国站（leetcode.cn）练习仓库。解题代码保持直接�
 - 执行入口为 `scripts/submit_leetcode_problem.mjs` 的 `submitLeetCodeProblem(browser, slug, sourcePath)`，在 OMP JavaScript Eval 中调用，用法见 `README.md`。优先复用脚本，不另写手动提交逻辑。
 - 仅用户明确授权提交判题时执行；“保存草稿”不等于提交。可通过本人已登录 Chrome 的 Relay 同源调用站内接口，不依赖代码编辑器加载；先读 `skill://omp-browser-relay`，不导出 Cookie、Token 或 CSRF 凭据。
 - 提交前确认 `userStatus.isSignedIn = true`；按目标 `titleSlug` 查询并核对 `questionFrontendId`、`questionId` 和 `codeSnippets.langSlug`。Python3 使用 `python3`；请求中的 `question_id` 使用内部 `questionId`，不是题号，不硬编码其他题的 ID。
-- 从当前仓库文件提取提交代码：去掉文件头的模块文档字符串（题面、示例、约束、链接等），去掉整个顶层 `if __name__ == "__main__":` 块及其内部本地示例；单引号写法同样处理。保留必要导入、辅助类和题目类，不改解法、不覆盖源文件。按 Python AST 定位顶层节点和源码行范围，不靠固定导入名或字符串切分截取。
+- 从当前仓库文件提取提交代码：去掉文件头的模块文档字符串（题面、示例、约束、链接等），去掉整个顶层 `if __name__ == "__main__":` 块及其内部本地示例；单引号写法同样处理。保留官方模板注释、其他必要导入、辅助类和题目类，不改解法、不覆盖源文件。按 Python AST 识别待剥离的顶层节点并定位源码行范围，不用字符串切分截取。
+- 对目标题目已提供 `TreeNode` 的二叉树题，提交时剥离顶层独立的 `from libs.binary_tree.tree_node import TreeNode` 导入，不提交本地支持模块，切换回该题运行环境提供的 `TreeNode`；不删除官方模板中的节点定义注释。
 - 接口及请求格式先从当前题页加载的官方脚本核对，不猜地址。已验证的提交接口为 `POST /problems/{titleSlug}/submit/`，JSON 请求体为 `{ lang: "python3", question_id: questionId, typed_code: code }`；设置 `credentials: "same-origin"`、`Content-Type: application/json`，在页面内复用当前 CSRF 凭据设置 `X-CSRFToken`，不输出凭据。
 - 一次授权只发送一次提交请求，保存返回的 `submission_id`。超时、断连或响应不明时，不自动重投；先核对是否已有该次提交，无法确认时如实报告，避免重复记录。
 - 使用返回的 ID 同源查询 `GET /submissions/detail/{submission_id}/v2/check/`。未完成时仅有界等待该次判题，超时报告待判；不猜提交 ID、不重复提交。
@@ -37,9 +38,10 @@ Python 力扣中国站（leetcode.cn）练习仓库。解题代码保持直接�
 
 - 只创建当前指定题目，不提前创建后续题、不覆盖已有文件。按计划所属专题使用英文 snake_case 分类：Trie 为 `trie`，线段树为 `segment_tree`，不按多标签复制。
 - 实现位于 `libs/<category>/problem_<题号>.py`，测试位于 `tests/<category>/test_<题号>.py`；分类目录含 `__init__.py`。`main.py` 仅为问候脚本。
+- 力扣为相应二叉树题提供 `TreeNode`；本地运行与测试使用 `libs/binary_tree/tree_node.py` 中的同接口支持实现。题目文件独立导入 `from libs.binary_tree.tree_node import TreeNode`，不重复定义实际的节点类；官方模板中的节点定义注释原样保留。
 - 在 OMP JavaScript Eval 调用 `scripts/read_leetcode_problem.mjs` 的 `readLeetCodeProblem(browser, titleSlug)`，用法见 `README.md`。脚本通过 Relay 读取官方中文题面、中文解题提示、Python3 模板及 Plus 属性，并关闭自有标签；不查询账号记录。
 - 模块文档字符串收录题号、标题、完整官方中文描述、输入输出要求、约束、全部示例与解释、链接，以及按官方顺序排列的全部中文解题提示；解题提示与约束“提示”分开。不得使用英文、自行翻译、题解或补充解释；中文源缺失如实报告，无提示不编造。
-- 先核对题面契约，再编写 PBT。复制官方 Python 初始模板，仅补标准库导入或等价内置类型注解；练习空方法用 `pass`，不写解法，参考模型只放测试。
+- 先核对题面契约，再编写 PBT。原样保留官方 Python 初始模板，包括注释、节点定义注释和方法文档字符串，不删除或改写；仅在模板之外补充必要的标准库或本地支持导入，缺失的类型注解可补充等价内置类型注解。练习空方法用 `pass`，不写解法，参考模型只放测试。
 - 创建 `problem_<题号>.py` 时，同时添加 `if __name__ == "__main__":` 块：收录题面全部官方示例，用 `for` 循环逐例调用并 `print` 返回值，方便直接运行文件；每个示例 case 旁添加预期结果的行尾注释，只写结果，不加其他文字；每例使用独立实例与输入，设计类题按示例执行完整操作序列并打印返回值列表。不写解法，不以打印结果代替测试断言。
 - 空实现导致检查失败时如实报告，不跳过、标预期失败或用替身掩盖，不宣称实现已验证或 TDD Red 已完成。
 

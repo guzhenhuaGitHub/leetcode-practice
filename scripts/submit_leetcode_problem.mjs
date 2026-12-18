@@ -31,7 +31,15 @@ for index, node in enumerate(tree.body):
     docstring = (index == 0 and isinstance(node, ast.Expr)
                  and isinstance(node.value, ast.Constant)
                  and isinstance(node.value.value, str))
-    if docstring or main_guard(node):
+    local_tree_import = (
+        isinstance(node, ast.ImportFrom)
+        and node.level == 0
+        and node.module == 'libs.binary_tree.tree_node'
+        and len(node.names) == 1
+        and node.names[0].name == 'TreeNode'
+        and node.names[0].asname in (None, 'TreeNode')
+    )
+    if docstring or main_guard(node) or local_tree_import:
         start = offsets[node.lineno - 1] + node.col_offset
         end = offsets[node.end_lineno - 1] + node.end_col_offset
         if raw[end:end + 1] == b';':
