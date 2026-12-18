@@ -4,9 +4,13 @@ export async function readLeetCodeProblem(browser, slug) {
         throw new Error("题目 slug 格式错误");
     }
     const url = `https://leetcode.cn/problems/${slug}/`;
-    const tab = await browser.open({ name: `problem-source-${slug}`, url, app: "relay" });
+    const tab = await browser.open({ name: `problem-source-${slug}`, app: "relay" });
     let outcome, failure;
     try {
+        // 只等待文档就绪，避免非必要资源阻塞；导航失败也会关闭自有标签。
+        await tab.run(async ({ page }, url) => {
+            await page.goto(url, { waitUntil: "domcontentloaded" });
+        }, { args: [url] });
         const query = `{ question(titleSlug: ${JSON.stringify(slug)}) {
             questionFrontendId translatedTitle translatedContent difficulty isPaidOnly hints
             codeSnippets { langSlug code }
