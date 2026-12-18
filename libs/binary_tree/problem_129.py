@@ -49,7 +49,21 @@ from libs.binary_tree.tree_node import TreeNode
 #         self.right = right
 class Solution:
     def sumNumbers(self, root: TreeNode | None) -> int:
-        pass
+        if not root:
+            return 0
+        self.sum = 0
+        self._travesal(root, 0)
+        return self.sum
+
+    def _travesal(self, node: TreeNode, sum: int):
+        sum = sum * 10 + node.val
+        if not node.left and not node.right:
+            self.sum += sum
+
+        if node.left:
+            self._travesal(node.left, sum)
+        if node.right:
+            self._travesal(node.right, sum)
 
 
 if __name__ == "__main__":

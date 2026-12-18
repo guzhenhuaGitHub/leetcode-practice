@@ -189,11 +189,11 @@
 
 ## 二叉树
 
-当前专题：二叉树。113 已提交通过（2026-12-18）。下一题：129. 求根节点到叶节点数字之和，非 Plus。
+当前专题：二叉树。129 已提交通过（2026-12-18）。下一题：687. 最长同值路径，非 Plus。
 
 1. **递归与子树信息**：练习路径回溯、沿途状态传递与子树结果合并。
    - [x] [113. 路径总和 II](https://leetcode.cn/problems/path-sum-ii/)
-   - [ ] [129. 求根节点到叶节点数字之和](https://leetcode.cn/problems/sum-root-to-leaf-numbers/)
+   - [x] [129. 求根节点到叶节点数字之和](https://leetcode.cn/problems/sum-root-to-leaf-numbers/)
    - [ ] [687. 最长同值路径](https://leetcode.cn/problems/longest-univalue-path/)
 2. **层序遍历**：练习逐层处理、遍历顺序与完全二叉树判定。
    - [ ] [199. 二叉树的右视图](https://leetcode.cn/problems/binary-tree-right-side-view/)
