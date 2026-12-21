@@ -189,7 +189,7 @@
 
 ## 二叉树
 
-当前专题：二叉树。98 已提交通过（2026-12-21）。下一题：450. 删除二叉搜索树中的节点，非 Plus。
+当前专题：二叉树。450 已提交通过（2026-12-21）。下一题：236. 二叉树的最近公共祖先，非 Plus。
 
 1. **递归与子树信息**：练习路径回溯、沿途状态传递与子树结果合并。
    - [x] [113. 路径总和 II](https://leetcode.cn/problems/path-sum-ii/)
@@ -201,7 +201,7 @@
    - [x] [958. 二叉树的完全性检验](https://leetcode.cn/problems/check-completeness-of-a-binary-tree/)
 3. **二叉搜索树与综合递归**：练习有序性、结构修改、公共祖先与跨子树路径；124 为困难题，最后练习。
    - [x] [98. 验证二叉搜索树](https://leetcode.cn/problems/validate-binary-search-tree/)
-   - [ ] [450. 删除二叉搜索树中的节点](https://leetcode.cn/problems/delete-node-in-a-bst/)
+   - [x] [450. 删除二叉搜索树中的节点](https://leetcode.cn/problems/delete-node-in-a-bst/)
    - [ ] [236. 二叉树的最近公共祖先](https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/)
    - [ ] [124. 二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/)
 
