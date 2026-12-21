@@ -27,6 +27,8 @@ https://assets.leetcode.com/uploads/2020/12/01/tree2.jpg
 https://leetcode.cn/problems/validate-binary-search-tree/
 """
 
+from collections import deque
+
 from libs.binary_tree.tree_node import TreeNode
 
 
@@ -38,15 +40,28 @@ from libs.binary_tree.tree_node import TreeNode
 #         self.right = right
 class Solution:
     def isValidBST(self, root: TreeNode | None) -> bool:
-        pass
+        if not root:
+            return False
+
+        queue: deque[tuple[TreeNode, int, int]] = deque()
+        queue.append((root, -(2**31), 2**31 - 1))
+        while queue:
+            node, min, max = queue.popleft()
+            if not (min <= node.val <= max):
+                return False
+
+            if node.left:
+                queue.append((node.left, min, node.val - 1))
+            if node.right:
+                queue.append((node.right, node.val + 1, max))
+        return True
 
 
 if __name__ == "__main__":
-    from collections import deque
-
     cases: list[list[int | None]] = [
         [2, 1, 3],  # True
         [5, 1, 4, None, None, 3, 6],  # False
+        [5, 2, 8, None, 6],  # False
     ]
     for values in cases:
         root = TreeNode(values[0]) if values and values[0] is not None else None
