@@ -205,6 +205,46 @@ def test_submission_uses_injected_tree_node(value: int, multiline: bool, inline:
     assert root.right is None
 
 
+@settings(max_examples=100, derandomize=True)
+@given(value=st.integers(1, 100), multiline=st.booleans(), inline=st.booleans())
+@example(value=1, multiline=True, inline=False)
+@example(value=100, multiline=False, inline=True)
+def test_submission_uses_injected_graph_node(value: int, multiline: bool, inline: bool) -> None:
+    from libs.graph.node import Node
+
+    node_import = (
+        "from libs.graph.node import (\n    Node,\n)"
+        if multiline else "from libs.graph.node import Node"
+    )
+    separator = "; " if inline and not multiline else "\n"
+    source = (
+        node_import + separator + "from collections import Counter\n"
+        '\"\"\"\n# Definition for a Node.\n'
+        "class Node:\n"
+        "    def __init__(self, val=0, neighbors=None):\n"
+        "        self.val = val\n"
+        "        self.neighbors = neighbors if neighbors is not None else []\n"
+        '\"\"\"\n'
+        "class Solution:\n"
+        "    def make(self, value):\n"
+        "        return Node(Counter([value])[value], [Node(value)])\n"
+    )
+    output = run_submission(source)
+    requests = [call for call in output["calls"] if call["path"].endswith("/submit/")]
+
+    class RuntimeNode(Node):
+        pass
+
+    namespace: dict[str, Any] = {"Node": RuntimeNode}
+    exec(requests[0]["body"]["typed_code"], namespace)
+    root = namespace["Solution"]().make(value)
+    assert isinstance(root, RuntimeNode)
+    assert root.val == 1
+    assert isinstance(root.neighbors[0], RuntimeNode)
+    assert root.neighbors[0].val == value
+    assert root.neighbors[0].neighbors == []
+
+
 SCENARIOS = [
     "accepted", "wrong-answer", "compile-error", "judge-failure", "timeout",
     "logged-out", "wrong-question", "unsupported-language", "no-csrf",

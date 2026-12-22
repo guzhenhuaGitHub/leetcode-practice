@@ -26,20 +26,24 @@ def main_guard(node):
         for name, value in ((left, right), (right, left))
     )
 
+platform_nodes = {
+    'libs.binary_tree.tree_node': 'TreeNode',
+    'libs.graph.node': 'Node',
+}
 ranges = []
 for index, node in enumerate(tree.body):
     docstring = (index == 0 and isinstance(node, ast.Expr)
                  and isinstance(node.value, ast.Constant)
                  and isinstance(node.value.value, str))
-    local_tree_import = (
+    local_node_import = (
         isinstance(node, ast.ImportFrom)
         and node.level == 0
-        and node.module == 'libs.binary_tree.tree_node'
+        and node.module in platform_nodes
         and len(node.names) == 1
-        and node.names[0].name == 'TreeNode'
-        and node.names[0].asname in (None, 'TreeNode')
+        and node.names[0].name == platform_nodes[node.module]
+        and node.names[0].asname in (None, platform_nodes[node.module])
     )
-    if docstring or main_guard(node) or local_tree_import:
+    if docstring or main_guard(node) or local_node_import:
         start = offsets[node.lineno - 1] + node.col_offset
         end = offsets[node.end_lineno - 1] + node.end_col_offset
         if raw[end:end + 1] == b';':
