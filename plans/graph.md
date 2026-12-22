@@ -1,6 +1,6 @@
 ## 图
 
-当前专题：图。下一题：1129. 颜色交替的最短路径，非 Plus。
+当前专题：图。下一题：785. 判断二分图，非 Plus。
 
 1. **基础遍历与建图**：从房间可达性扩展到图克隆、网格连通分量，维护访问状态。
    - [x] [841. 钥匙和房间](https://leetcode.cn/problems/keys-and-rooms/)
@@ -9,7 +9,7 @@
 2. **最短步数与多源搜索**：练习分层遍历、多起点传播及带颜色约束的状态。
    - [x] [994. 腐烂的橘子](https://leetcode.cn/problems/rotting-oranges/)
    - [x] [542. 01 矩阵](https://leetcode.cn/problems/01-matrix/)
-   - [ ] [1129. 颜色交替的最短路径](https://leetcode.cn/problems/shortest-path-with-alternating-colors/)
+   - [x] [1129. 颜色交替的最短路径](https://leetcode.cn/problems/shortest-path-with-alternating-colors/)
 3. **着色与有向环**：区分已访问和当前搜索路径，判断二分图与最终安全状态。
    - [ ] [785. 判断二分图](https://leetcode.cn/problems/is-graph-bipartite/)
    - [ ] [802. 找到最终的安全状态](https://leetcode.cn/problems/find-eventual-safe-states/)
