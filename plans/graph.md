@@ -1,6 +1,6 @@
 ## 图
 
-当前专题：图。下一题：785. 判断二分图，非 Plus。
+当前专题：图。下一题：802. 找到最终的安全状态，非 Plus。
 
 1. **基础遍历与建图**：从房间可达性扩展到图克隆、网格连通分量，维护访问状态。
    - [x] [841. 钥匙和房间](https://leetcode.cn/problems/keys-and-rooms/)
@@ -11,7 +11,7 @@
    - [x] [542. 01 矩阵](https://leetcode.cn/problems/01-matrix/)
    - [x] [1129. 颜色交替的最短路径](https://leetcode.cn/problems/shortest-path-with-alternating-colors/)
 3. **着色与有向环**：区分已访问和当前搜索路径，判断二分图与最终安全状态。
-   - [ ] [785. 判断二分图](https://leetcode.cn/problems/is-graph-bipartite/)
+   - [x] [785. 判断二分图](https://leetcode.cn/problems/is-graph-bipartite/)
    - [ ] [802. 找到最终的安全状态](https://leetcode.cn/problems/find-eventual-safe-states/)
 4. **拓扑排序与依赖传播**：练习入度、合法顺序及有向无环图中的祖先关系。
    - [ ] [210. 课程表 II](https://leetcode.cn/problems/course-schedule-ii/)
