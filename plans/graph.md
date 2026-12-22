@@ -1,10 +1,10 @@
 ## 图
 
-当前专题：图。下一题：133. 克隆图，非 Plus。
+当前专题：图。下一题：200. 岛屿数量，非 Plus。
 
 1. **基础遍历与建图**：从房间可达性扩展到图克隆、网格连通分量，维护访问状态。
    - [x] [841. 钥匙和房间](https://leetcode.cn/problems/keys-and-rooms/)
-   - [ ] [133. 克隆图](https://leetcode.cn/problems/clone-graph/)
+   - [x] [133. 克隆图](https://leetcode.cn/problems/clone-graph/)
    - [ ] [200. 岛屿数量](https://leetcode.cn/problems/number-of-islands/)
 2. **最短步数与多源搜索**：练习分层遍历、多起点传播及带颜色约束的状态。
    - [ ] [994. 腐烂的橘子](https://leetcode.cn/problems/rotting-oranges/)
