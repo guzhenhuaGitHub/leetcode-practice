@@ -59,6 +59,48 @@ console.log(result);
 
 两个脚本关闭自有标签失败时，在返回结果或原始异常上附加 `cleanupWarning`，不覆盖已取得的题面、判题结果或原始错误；须报告该警告，标签可能仍然打开，不因此重投。
 
+## 定位题目与推进计划
+
+在 OMP JavaScript Eval 中调用 `scripts/practice_plan.mjs`：
+
+```javascript
+const { resolvePracticeTarget, getNextPracticeTarget, advancePracticePlan } =
+    await import(`${process.cwd()}/scripts/practice_plan.mjs`);
+const target = resolvePracticeTarget(planText, "124");
+const progress = advancePracticePlan(planText, categoriesText, target.id, result);
+console.log(progress.next);
+```
+
+`planText`、`categoriesText` 为当前工作区文件内容，`result` 为该题本次提交脚本的返回值。无参数定位当前专题首道未完成、非 Plus 题；当前专题已完成时返回 `null`，可用 `getNextPracticeTarget(planText)` 接续其后已规划的专题。显式题号必须唯一，允许重新提交已完成题及明确指定的 Plus 题；非法参数、缺失题目或未配置的专题目录报错，不回退选题。
+
+只有 `finished = true`、`state = "SUCCESS"`、`status_msg = "Accepted"` 且 `timedOut = false` 才生成进度更新。返回 `planText`、`categoriesText`、`topicCompleted`、`next`；勾选题目，专题完成时同步分类标记。仅提交当前专题题目时推进下一题／专题导航；其他专题新完成时只更新完成状态，已完成专题的历史状态行保持不变。重复推进同一题保持幂等。
+
+脚本不写文件、不提交 Git；调用方核对输入仍是当前文件版本后应用返回文本，检查与选择性提交仍按 `AGENTS.md` 执行。专题目录对应关系维护在脚本中，新专题使用前须补充映射。
+
+## 批量核对候选题账号状态
+
+```javascript
+const { readLeetCodeAccountStatus } =
+    await import(`${process.cwd()}/scripts/read_leetcode_account_status.mjs`);
+const account = await readLeetCodeAccountStatus(browser, [
+    { id: "841", slug: "keys-and-rooms" },
+    { id: "133", slug: "clone-graph" },
+]);
+console.log(account.questions);
+```
+
+使用本人已登录 Chrome Relay，先确认登录，再一次性查询全部候选题。按输入顺序返回 `{ id, slug, title, status, isPaidOnly }`；`status` 保留 `null`、`"ac"`、`"notac"`，不自行过滤或推断。任何题号不匹配、字段缺失或请求失败都会报错，不返回部分结果。制定计划时排除 `status = "ac"` 和 Plus 题。
+
+请求及响应读取限时 10 秒，始终关闭自有标签；清理失败附加 `cleanupWarning`，不覆盖结果或原始错误。脚本只读，不提交题目、不修改计划、不导出凭据。
+
+两个新脚本的回归检查：
+
+```bash
+uv run python -m pytest -q scripts/tests/test_practice_plan.py scripts/tests/test_read_leetcode_account_status.py
+uv run ruff check scripts/tests/test_practice_plan.py scripts/tests/test_read_leetcode_account_status.py
+uv run mypy scripts/tests/test_practice_plan.py scripts/tests/test_read_leetcode_account_status.py
+```
+
 ## 在 VS Code 中使用 Pylance
 
 `uv add pylance` 安装的是 [Lance 数据格式 SDK](https://pypi.org/project/pylance/)，不是微软 Pylance 语言服务。

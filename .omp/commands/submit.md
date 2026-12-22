@@ -7,8 +7,8 @@ argument-hint: "[题号]"
 
 遵循 `AGENTS.md`，脚本用法见 `README.md`。**本次最终 AC 后，任何后续问题都不得中断其余流程；记录阻碍并继续，不重投、不虚报完成。**
 
-1. 用现有脚本提交一次；提交未成功或未取得最终 AC 时停止。
-2. 检查、修复、复查并更新进度；检查通过后，用 Eval `commit` 仅提交该题实现、测试及完成状态，不 push。
-3. 准备并验证下一题；专题完成则接续已规划专题，否则从 `categories.md` 推荐专题供用户选择后定制。新计划与下一题档案不纳入上一步提交。
+1. 用 `scripts/practice_plan.mjs` 的 `resolvePracticeTarget` 定位，再用现有脚本提交一次；未成功或未取得最终 AC 时停止。
+2. 检查、修复、复查；用 `advancePracticePlan` 生成进度更新。检查通过后，用 Eval `commit` 仅提交该题实现、测试及完成状态，不 push。
+3. 用 `getNextPracticeTarget` 衔接并准备下一题；无后续已规划题时推荐专题供用户选择，定制时用 `scripts/read_leetcode_account_status.mjs` 批量核对候选。新计划与下一题档案不纳入上一步提交。
 
 报告判题结果及链接、提交哈希、下一专题／题目及文件路径、检查结果和阻碍。
