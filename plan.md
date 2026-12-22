@@ -189,7 +189,7 @@
 
 ## 二叉树
 
-当前专题：二叉树。236 已提交通过（2026-12-21）。下一题：124. 二叉树中的最大路径和，非 Plus。
+本专题全部非 Plus 题已完成（2026-12-22）。下一专题待选择。
 
 1. **递归与子树信息**：练习路径回溯、沿途状态传递与子树结果合并。
    - [x] [113. 路径总和 II](https://leetcode.cn/problems/path-sum-ii/)
@@ -203,6 +203,6 @@
    - [x] [98. 验证二叉搜索树](https://leetcode.cn/problems/validate-binary-search-tree/)
    - [x] [450. 删除二叉搜索树中的节点](https://leetcode.cn/problems/delete-node-in-a-bst/)
    - [x] [236. 二叉树的最近公共祖先](https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/)
-   - [ ] [124. 二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/)
+   - [x] [124. 二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/)
 
 2026-12-18 已批量核对 40 道候选题的本人账号状态与 Plus 属性；28 道已 AC 候选排除。以上 10 题均确认未 AC（`status = null`）、非 Plus。
