@@ -2,7 +2,7 @@
 
 力扣中国站（leetcode.cn）练习仓库。题目按 [解题计划](plan.md) 的专题分类，实现位于 `libs/<category>/problem_<题号>.py`，对应的 Hypothesis 性质测试位于 `tests/<category>/test_<题号>.py`。专题目录使用英文 snake_case：Trie（字典树）为 `trie`，线段树为 `segment_tree`。
 
-专题分类及专题完成状态见 [专题分类](categories.md)；专题题单、练习顺序和题目完成状态见 [解题计划](plan.md)；Plus 题标记 🔒，默认跳过。
+专题分类及完成状态见 [专题分类](categories.md)；当前进度与专题顺序见 [计划目录](plan.md)，题单、题目完成状态和 Plus 标记分别维护在 `plans/<category>.md`。Plus 题标记 🔒，默认跳过。
 
 ## 本地开发
 
@@ -64,18 +64,25 @@ console.log(result);
 在 OMP JavaScript Eval 中调用 `scripts/practice_plan.mjs`：
 
 ```javascript
-const { resolvePracticeTarget, getNextPracticeTarget, advancePracticePlan } =
+const { readFileSync } = await import("node:fs");
+const { getPracticePlanPaths, resolvePracticeTarget, getNextPracticeTarget, advancePracticePlan } =
     await import(`${process.cwd()}/scripts/practice_plan.mjs`);
-const target = resolvePracticeTarget(planText, "124");
-const progress = advancePracticePlan(planText, categoriesText, target.id, result);
+const indexText = readFileSync("plan.md", "utf8");
+const plansByPath = Object.fromEntries(
+    getPracticePlanPaths(indexText).map(path => [path, readFileSync(path, "utf8")]),
+);
+const target = resolvePracticeTarget(indexText, plansByPath, "124");
+const progress = advancePracticePlan(indexText, plansByPath, categoriesText, target.id, result);
 console.log(progress.next);
 ```
 
-`planText`、`categoriesText` 为当前工作区文件内容，`result` 为该题本次提交脚本的返回值。无参数定位当前专题首道未完成、非 Plus 题；当前专题已完成时返回 `null`，可用 `getNextPracticeTarget(planText)` 接续其后已规划的专题。显式题号必须唯一，允许重新提交已完成题及明确指定的 Plus 题；非法参数、缺失题目或未配置的专题目录报错，不回退选题。
+`indexText` 为根索引，`plansByPath` 为目录登记路径到文本的映射，`categoriesText` 为分类文件内容，`result` 为该题本次提交结果。脚本只使用已登记文件；缺失文件、标题不匹配、重复或越界路径均报错。文件名决定实现分类目录，无需维护另一份专题映射。
 
-只有 `finished = true`、`state = "SUCCESS"`、`status_msg = "Accepted"` 且 `timedOut = false` 才生成进度更新。返回 `planText`、`categoriesText`、`topicCompleted`、`next`；勾选题目，专题完成时同步分类标记。仅提交当前专题题目时推进下一题／专题导航；其他专题新完成时只更新完成状态，已完成专题的历史状态行保持不变。重复推进同一题保持幂等。
+无参数定位当前专题首道未完成、非 Plus 题；当前专题已完成或指向“无”时返回 `null`，可用 `getNextPracticeTarget(indexText, plansByPath)` 按目录顺序衔接。显式题号须在全部已登记计划中唯一，允许重交已完成题或明确指定的 Plus 题；不扫描未登记文件，不回退选题。
 
-脚本不写文件、不提交 Git；调用方核对输入仍是当前文件版本后应用返回文本，检查与选择性提交仍按 `AGENTS.md` 执行。专题目录对应关系维护在脚本中，新专题使用前须补充映射。
+只有 `finished = true`、`state = "SUCCESS"`、`status_msg = "Accepted"` 且 `timedOut = false` 才生成更新。返回 `indexText`、`plansByPath`、`categoriesText`、`topicCompleted`、`next`；目标含 `planPath`。只修改目标计划、必要的新当前计划及根指向；专题完成时同步分类标记。非当前专题提交不改变根指向或其他计划，重复推进保持幂等。
+
+脚本不写文件、不提交 Git；调用方核对输入仍是当前版本后，仅应用发生变化的文本。专题内链接使用相邻文件名，根索引与分类链接使用 `plans/<category>.md`；新专题创建后须在根目录登记。检查与选择性提交仍按 `AGENTS.md` 执行。
 
 ## 批量核对候选题账号状态
 
