@@ -1,6 +1,6 @@
 ## 图
 
-当前专题：图。下一题：1192. 查找集群内的关键连接，非 Plus。
+本专题全部非 Plus 题已完成。下一专题待选择。
 
 1. **基础遍历与建图**：从房间可达性扩展到图克隆、网格连通分量，维护访问状态。
    - [x] [841. 钥匙和房间](https://leetcode.cn/problems/keys-and-rooms/)
@@ -18,6 +18,6 @@
    - [x] [2192. 有向无环图中一个节点的所有祖先](https://leetcode.cn/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/)
 5. **进阶环与桥**：处理单出边有向图中的最长环，以及无向网络中的关键连接。
    - [x] [2360. 图中的最长环](https://leetcode.cn/problems/longest-cycle-in-a-graph/)
-   - [ ] [1192. 查找集群内的关键连接](https://leetcode.cn/problems/critical-connections-in-a-network/)
+   - [x] [1192. 查找集群内的关键连接](https://leetcode.cn/problems/critical-connections-in-a-network/)
 
 2026-12-22 已批量核对 40 道候选题的本人账号状态与 Plus 属性；8 道已 AC 候选排除。以上 12 题均确认未 AC（`status = null`）、非 Plus。
