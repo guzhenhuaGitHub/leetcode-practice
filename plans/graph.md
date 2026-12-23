@@ -1,6 +1,6 @@
 ## 图
 
-当前专题：图。下一题：210. 课程表 II，非 Plus。
+当前专题：图。下一题：2192. 有向无环图中一个节点的所有祖先，非 Plus。
 
 1. **基础遍历与建图**：从房间可达性扩展到图克隆、网格连通分量，维护访问状态。
    - [x] [841. 钥匙和房间](https://leetcode.cn/problems/keys-and-rooms/)
@@ -14,7 +14,7 @@
    - [x] [785. 判断二分图](https://leetcode.cn/problems/is-graph-bipartite/)
    - [x] [802. 找到最终的安全状态](https://leetcode.cn/problems/find-eventual-safe-states/)
 4. **拓扑排序与依赖传播**：练习入度、合法顺序及有向无环图中的祖先关系。
-   - [ ] [210. 课程表 II](https://leetcode.cn/problems/course-schedule-ii/)
+   - [x] [210. 课程表 II](https://leetcode.cn/problems/course-schedule-ii/)
    - [ ] [2192. 有向无环图中一个节点的所有祖先](https://leetcode.cn/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/)
 5. **进阶环与桥**：处理单出边有向图中的最长环，以及无向网络中的关键连接。
    - [ ] [2360. 图中的最长环](https://leetcode.cn/problems/longest-cycle-in-a-graph/)
