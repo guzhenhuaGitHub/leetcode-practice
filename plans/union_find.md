@@ -6,7 +6,7 @@
 2. **集合分组与重排**：将账户、字符串和相似关系转为连通分量。
    - [x] [721. 账户合并](https://leetcode.cn/problems/accounts-merge/)
    - [x] [1202. 交换字符串中的元素](https://leetcode.cn/problems/smallest-string-with-swaps/)
-   - [ ] [839. 相似字符串组](https://leetcode.cn/problems/similar-string-groups/)
+   - [x] [839. 相似字符串组](https://leetcode.cn/problems/similar-string-groups/)
 3. **结构修改与边的取舍**：结合分量计数、入度约束及多套连通状态。
    - [ ] [765. 情侣牵手](https://leetcode.cn/problems/couples-holding-hands/)
    - [ ] [685. 冗余连接 II](https://leetcode.cn/problems/redundant-connection-ii/)
