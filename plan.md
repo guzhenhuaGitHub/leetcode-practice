@@ -1,6 +1,6 @@
 # 解题计划
 
-当前专题：无。下一专题待选择。
+当前专题：[并查集](plans/union_find.md)。下一题：1061. 按字典序排列最小的等效字符串，非 Plus。
 
 专题完成状态见 [专题分类](categories.md)；题单、题目完成状态和 Plus 标记只在 `plans/*.md` 维护。
 
@@ -26,3 +26,4 @@
 9. [回溯](plans/backtracking.md)
 10. [二叉树](plans/binary_tree.md)
 11. [图](plans/graph.md)
+12. [并查集](plans/union_find.md)
