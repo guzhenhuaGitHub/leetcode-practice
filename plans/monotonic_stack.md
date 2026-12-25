@@ -1,7 +1,5 @@
 ## 单调栈
 
-当前专题非 Plus 题已全部完成。739、84、85、907 已由本人确认通过（2026-12-08）；2104、1856 已由本人确认通过（2026-12-09）。下一专题：[滑动窗口](sliding_window.md)。
-
 1. **基础找边界**：掌握下一个更大元素、下标栈与循环数组，区分严格与非严格比较。
    - [x] [496. 下一个更大元素 I](https://leetcode.cn/problems/next-greater-element-i/)
    - [x] [503. 下一个更大元素 II](https://leetcode.cn/problems/next-greater-element-ii/)

@@ -1,7 +1,5 @@
 ## 动态规划
 
-当前专题非 Plus 题已全部完成；97 已提交通过（2026-12-16）。下一专题：回溯。
-
 1. **线性状态与计数**：练习环形约束、组合计数与序列分割。
    - [x] [213. 打家劫舍 II](https://leetcode.cn/problems/house-robber-ii/)
    - [x] [518. 零钱兑换 II](https://leetcode.cn/problems/coin-change-ii/)

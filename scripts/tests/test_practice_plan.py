@@ -139,9 +139,9 @@ def test_invalid_workspace_or_argument_never_falls_back(scenario: str) -> None:
 @example(last=True, verdict="missing-timeout")
 def test_advance_updates_only_target_current_and_completion_documents(last: bool, verdict: str) -> None:
     data = workspace([
-        ("trie", "Trie（字典树）", "本专题已完成（2026-12-02）。\n" + question(208, True)),
-        ("graph", "图", "当前专题：图。\n" + question(841) + "\n" + question(133, last) + "\n" + question(999, locked=True)),
-        ("binary_tree", "二叉树", "待练习。\n" + question(124)),
+        ("trie", "Trie（字典树）", "保留专题说明。\n" + question(208, True)),
+        ("graph", "图", "保留专题说明。\n" + question(841) + "\n" + question(133, last) + "\n" + question(999, locked=True)),
+        ("binary_tree", "二叉树", "保留专题说明。\n" + question(124)),
     ], "graph")
     categories = "- [x] 字典树（72）\n- [ ] 图（209）\n- [ ] 二叉树（229）\n"
     result = {**ACCEPTED, "finished": verdict != "unfinished", "status_msg": "Wrong Answer" if verdict == "wrong" else "Accepted", "timedOut": verdict == "timeout"}
@@ -163,14 +163,67 @@ def test_advance_updates_only_target_current_and_completion_documents(last: bool
     assert progress["next"]["id"] == ("124" if last else "133")
     assert ("- [x] 图（209）" in progress["categoriesText"]) is last
     assert "- [ ] 二叉树（229）" in progress["categoriesText"]
+    assert progress["plansByPath"]["plans/graph.md"] == data["plans"]["plans/graph.md"].replace(
+        question(841), question(841, True),
+    )
+    assert progress["plansByPath"]["plans/binary_tree.md"] == data["plans"]["plans/binary_tree.md"]
     if last:
-        assert "下一专题：[二叉树](binary_tree.md)" in progress["plansByPath"]["plans/graph.md"]
         assert "当前专题：[二叉树](plans/binary_tree.md)" in progress["indexText"]
     else:
-        assert progress["plansByPath"]["plans/binary_tree.md"] == data["plans"]["plans/binary_tree.md"]
+        assert "下一题：133." in progress["indexText"]
     updated = {"index": progress["indexText"], "plans": progress["plansByPath"]}
     assert run_plan(**updated, action="next")["result"]["id"] == progress["next"]["id"]
     assert run_plan(**updated, action="advance", categories=progress["categoriesText"], id="841", verdict=result)["result"] == progress
+
+
+@settings(max_examples=100, derandomize=True)
+@given(scenario=st.sampled_from(["partial", "next-topic", "complete", "noncurrent"]))
+@example(scenario="partial")
+@example(scenario="next-topic")
+@example(scenario="complete")
+@example(scenario="noncurrent")
+def test_progress_summary_stays_in_index_and_only_target_checkbox_changes(scenario: str) -> None:
+    graph_questions = question(841) + "\n" + question(999, locked=True)
+    if scenario == "partial":
+        graph_questions += "\n" + question(133)
+    data = workspace([
+        ("trie", "Trie（字典树）", question(208, True)),
+        ("graph", "图", "本专题讨论连通关系。\n" + graph_questions),
+        ("binary_tree", "二叉树", "待练习的数据结构包括节点和边。\n"
+         + question(124, scenario == "complete")),
+    ], "graph")
+    categories = "- [x] 字典树（72）\n- [ ] 图（209）\n- [ ] 二叉树（229）\n"
+    number = 124 if scenario == "noncurrent" else 841
+    path = "plans/binary_tree.md" if scenario == "noncurrent" else "plans/graph.md"
+    progress = run_plan(**data, action="advance", categories=categories,
+                        id=str(number), verdict=ACCEPTED)["result"]
+    assert progress["plansByPath"] == {
+        **data["plans"], path: data["plans"][path].replace(question(number), question(number, True)),
+    }
+    expected_next = {"partial": "133", "next-topic": "124", "complete": None, "noncurrent": "841"}[scenario]
+    assert (progress["next"]["id"] if progress["next"] else None) == expected_next
+    assert progress["topicCompleted"] is (scenario != "partial")
+    if scenario == "noncurrent":
+        assert progress["indexText"] == data["index"]
+        assert "- [x] 二叉树（229）" in progress["categoriesText"]
+    else:
+        marker = {
+            "partial": "当前专题：[图](plans/graph.md)。下一题：133. 题目133，非 Plus。",
+            "next-topic": "当前专题：[二叉树](plans/binary_tree.md)。下一题：124. 题目124，非 Plus。",
+            "complete": "当前专题：无。下一专题待选择。",
+        }[scenario]
+        assert progress["indexText"] == data["index"].replace(
+            "当前专题：[图](plans/graph.md)。保留备注。", marker,
+        )
+        if scenario == "partial":
+            assert progress["categoriesText"] == categories
+        else:
+            assert "- [x] 图（209）" in progress["categoriesText"]
+    updated = {"index": progress["indexText"], "plans": progress["plansByPath"]}
+    following = run_plan(**updated, action="next")["result"]
+    assert (following["id"] if following else None) == expected_next
+    assert run_plan(**updated, action="advance", categories=progress["categoriesText"],
+                    id=str(number), verdict=ACCEPTED)["result"] == progress
 
 
 TOPICS = [
@@ -194,7 +247,7 @@ def test_noncurrent_submission_preserves_all_other_files_and_index(scenario: str
     topics = []
     rows = []
     for index, (category, title, number) in enumerate(TOPICS):
-        status = "本专题已完成（2026-12-18）。保留历史指向。" if index < current else "待练习。"
+        status = "保留专题说明。"
         text = status + "\n" + question(number, index < current)
         if index == 0:
             text += "\n" + question(1804, locked=True)
@@ -213,9 +266,7 @@ def test_noncurrent_submission_preserves_all_other_files_and_index(scenario: str
     progress = run_plan(**data, action="advance", categories=categories, id=selected, verdict=ACCEPTED)["result"]
     path = "plans/graph.md" if scenario.startswith("future") else "plans/heap.md" if selected == "502" else "plans/trie.md"
     expected = data["plans"][path].replace(f"- [ ] [{selected}.", f"- [x] [{selected}.").replace(f"- [ ] 🔒 [{selected}.", f"- [x] 🔒 [{selected}.")
-    if scenario == "future-complete":
-        expected = expected.replace("待练习。", "本专题全部非 Plus 题已完成。")
-    else:
+    if scenario != "future-complete":
         assert progress["categoriesText"] == categories
     assert progress["indexText"] == data["index"]
     assert progress["plansByPath"] == {**data["plans"], path: expected}

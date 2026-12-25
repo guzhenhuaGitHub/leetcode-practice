@@ -1,7 +1,5 @@
 ## 贪心
 
-当前专题非 Plus 题已全部完成；630 已提交通过（2026-12-15）。下一专题：动态规划。
-
 1. **局部选择与正确性**：练习候选替换、数字调整与全局约束。
    - [x] [376. 摆动序列](https://leetcode.cn/problems/wiggle-subsequence/)
    - [x] [738. 单调递增的数字](https://leetcode.cn/problems/monotone-increasing-digits/)

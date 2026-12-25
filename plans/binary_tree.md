@@ -1,7 +1,5 @@
 ## 二叉树
 
-本专题全部非 Plus 题已完成（2026-12-22）。下一专题：[图](graph.md)。
-
 1. **递归与子树信息**：练习路径回溯、沿途状态传递与子树结果合并。
    - [x] [113. 路径总和 II](https://leetcode.cn/problems/path-sum-ii/)
    - [x] [129. 求根节点到叶节点数字之和](https://leetcode.cn/problems/sum-root-to-leaf-numbers/)

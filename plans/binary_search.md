@@ -1,7 +1,5 @@
 ## 二分查找
 
-当前专题非 Plus 题已全部完成。33、1011、410 已由本人确认通过（2026-12-10）。下一专题待选择。
-
 1. **基础与边界**：练习查找、插入位置与左右边界。
    - [x] [704. 二分查找](https://leetcode.cn/problems/binary-search/)
    - [x] [35. 搜索插入位置](https://leetcode.cn/problems/search-insert-position/)

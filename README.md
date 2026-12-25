@@ -2,7 +2,7 @@
 
 力扣中国站（leetcode.cn）练习仓库。题目按 [解题计划](plan.md) 的专题分类，实现位于 `libs/<category>/problem_<题号>.py`，对应的 Hypothesis 性质测试位于 `tests/<category>/test_<题号>.py`。专题目录使用英文 snake_case：Trie（字典树）为 `trie`，线段树为 `segment_tree`。
 
-专题分类及完成状态见 [专题分类](categories.md)；当前进度与专题顺序见 [计划目录](plan.md)，题单、题目完成状态和 Plus 标记分别维护在 `plans/<category>.md`。Plus 题标记 🔒，默认跳过。
+专题分类及完成状态见 [专题分类](categories.md)；当前专题、下一题摘要与专题顺序只在 [计划目录](plan.md) 维护。`plans/<category>.md` 只维护专题阶段、题单、题目 checkbox 和 Plus 标记，不写进度摘要。Plus 题标记 🔒，默认跳过。
 
 ## 本地开发
 
@@ -84,9 +84,9 @@ console.log(progress.next);
 
 无参数定位当前专题首道未完成、非 Plus 题；当前专题已完成或指向“无”时返回 `null`，可用 `getNextPracticeTarget(indexText, plansByPath)` 按目录顺序衔接。显式题号须在全部已登记计划中唯一，允许重交已完成题或明确指定的 Plus 题；不扫描未登记文件，不回退选题。
 
-只有 `finished = true`、`state = "SUCCESS"`、`status_msg = "Accepted"` 且 `timedOut = false` 才生成更新。返回 `indexText`、`plansByPath`、`categoriesText`、`topicCompleted`、`next`；目标含 `planPath`。只修改目标计划、必要的新当前计划及根指向；专题完成时同步分类标记。非当前专题提交不改变根指向或其他计划，重复推进保持幂等。
+只有 `finished = true`、`state = "SUCCESS"`、`status_msg = "Accepted"` 且 `timedOut = false` 才生成更新。返回 `indexText`、`plansByPath`、`categoriesText`、`topicCompleted`、`next`；目标含 `planPath`。专题文件只修改目标题目的 checkbox，其余正文及其他计划不变；当前专题与下一题摘要只更新根索引，专题完成时同步分类标记。非当前专题提交不改变根索引，重复推进保持幂等。
 
-脚本不写文件、不提交 Git；调用方核对输入仍是当前版本后，仅应用发生变化的文本。专题内链接使用相邻文件名，根索引与分类链接使用 `plans/<category>.md`；新专题创建后须在根目录登记。检查与选择性提交仍按 `AGENTS.md` 执行。
+脚本不写文件、不提交 Git；调用方核对输入仍是当前版本后，仅应用发生变化的文本。根索引与分类链接使用 `plans/<category>.md`；新专题创建后须在根目录登记。检查与选择性提交仍按 `AGENTS.md` 执行。
 
 ## 批量核对候选题账号状态
 

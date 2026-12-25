@@ -1,7 +1,5 @@
 ## 并查集
 
-当前专题：并查集。下一题：1061. 按字典序排列最小的等效字符串，非 Plus。
-
 1. **基础合并与代表元**：练习等价关系、路径压缩与代表元选择。
    - [x] [990. 等式方程的可满足性](https://leetcode.cn/problems/satisfiability-of-equality-equations/)
    - [ ] [1061. 按字典序排列最小的等效字符串](https://leetcode.cn/problems/lexicographically-smallest-equivalent-string/)

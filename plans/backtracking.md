@@ -1,7 +1,5 @@
 ## 回溯
 
-本专题全部非 Plus 题已完成（2026-12-18）。
-
 1. **选择与剪枝**：练习子集选择、候选冲突与分支枚举。
    - [x] [1239. 串联字符串的最大长度](https://leetcode.cn/problems/maximum-length-of-a-concatenated-string-with-unique-characters/)
    - [x] [784. 字母大小写全排列](https://leetcode.cn/problems/letter-case-permutation/)

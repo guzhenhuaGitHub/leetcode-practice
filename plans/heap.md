@@ -1,7 +1,5 @@
 ## 堆（优先队列）
 
-当前专题非 Plus 题已全部完成；502 已由本人确认通过（2026-12-14）。下一专题：贪心。
-
 1. **基础与 Top K**：维护极值，理解堆大小与候选淘汰。
    - [x] [1046. 最后一块石头的重量](https://leetcode.cn/problems/last-stone-weight/)
    - [x] [215. 数组中的第K个最大元素](https://leetcode.cn/problems/kth-largest-element-in-an-array/)

@@ -111,12 +111,6 @@ export function getNextPracticeTarget(indexText, plansByPath) {
     return nextTarget(load(indexText, plansByPath));
 }
 
-function setStatus(topic, status) {
-    const index = topic.lines.findIndex((line, position) => position > topic.heading && /^(当前专题|本专题|待练习)/.test(line));
-    if (index >= 0) topic.lines[index] = status;
-    else topic.lines.splice(topic.heading + 1, 0, '', status);
-}
-
 function completeCategory(categoriesText, topic) {
     const categoryTitle = topic.title === 'Trie（字典树）' ? '字典树' : topic.title;
     const display = topic.title === '堆（优先队列）' ? '堆' : categoryTitle;
@@ -142,7 +136,6 @@ export function advancePracticePlan(indexText, plansByPath, categoriesText, id, 
     }
     const workspace = load(indexText, plansByPath);
     const { topic, question } = requested(workspace, String(id));
-    const wasTopicCompleted = topic.questions.every(item => item.done || item.locked);
     topic.lines[question.line] = topic.lines[question.line].replace(/^(\s*- \[)[ xX](\])/, '$1x$2');
     question.done = true;
     const topicCompleted = topic.questions.every(item => item.done || item.locked);
@@ -150,22 +143,9 @@ export function advancePracticePlan(indexText, plansByPath, categoriesText, id, 
     const updated = { ...plansByPath };
     if (topicCompleted) categoriesText = completeCategory(categoriesText, topic);
     if (topic === workspace.current) {
-        if (topicCompleted) {
-            const following = next ? `下一专题：[${next.topic}](${next.category}.md)。` : '下一专题待选择。';
-            setStatus(topic, `本专题全部非 Plus 题已完成。${following}`);
-        } else {
-            setStatus(topic, `当前专题：${topic.title}。下一题：${next.id}. ${next.title}，非 Plus。`);
-        }
         workspace.lines[workspace.marker] = next
             ? `当前专题：[${next.topic}](${next.planPath})。下一题：${next.id}. ${next.title}，非 Plus。`
             : '当前专题：无。下一专题待选择。';
-        if (next && next.planPath !== topic.path) {
-            const following = workspace.topics.find(item => item.path === next.planPath);
-            setStatus(following, `当前专题：${following.title}。下一题：${next.id}. ${next.title}，非 Plus。`);
-            updated[following.path] = following.lines.join('\n');
-        }
-    } else if (topicCompleted && !wasTopicCompleted) {
-        setStatus(topic, '本专题全部非 Plus 题已完成。');
     }
     updated[topic.path] = topic.lines.join('\n');
     return { indexText: workspace.lines.join('\n'), plansByPath: updated, categoriesText, topicCompleted, next };

@@ -1,7 +1,5 @@
 ## 滑动窗口
 
-当前专题非 Plus 题已全部完成。1456、209、1004、76、239 已由本人确认通过（2026-12-09）；862 已由本人确认通过（2026-12-10）。下一专题：[二分查找](binary_search.md)。
-
 1. **定长窗口**：维护窗口内统计量，理解移入与移出。
    - [x] [643. 子数组最大平均数 I](https://leetcode.cn/problems/maximum-average-subarray-i/)
    - [x] [1456. 定长子串中元音的最大数目](https://leetcode.cn/problems/maximum-number-of-vowels-in-a-substring-of-given-length/)
