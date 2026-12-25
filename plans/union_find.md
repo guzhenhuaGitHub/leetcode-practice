@@ -2,7 +2,7 @@
 
 1. **基础合并与代表元**：练习等价关系、路径压缩与代表元选择。
    - [x] [990. 等式方程的可满足性](https://leetcode.cn/problems/satisfiability-of-equality-equations/)
-   - [ ] [1061. 按字典序排列最小的等效字符串](https://leetcode.cn/problems/lexicographically-smallest-equivalent-string/)
+   - [x] [1061. 按字典序排列最小的等效字符串](https://leetcode.cn/problems/lexicographically-smallest-equivalent-string/)
 2. **集合分组与重排**：将账户、字符串和相似关系转为连通分量。
    - [ ] [721. 账户合并](https://leetcode.cn/problems/accounts-merge/)
    - [ ] [1202. 交换字符串中的元素](https://leetcode.cn/problems/smallest-string-with-swaps/)
