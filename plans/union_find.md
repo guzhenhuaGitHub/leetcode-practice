@@ -12,7 +12,7 @@
    - [x] [685. 冗余连接 II](https://leetcode.cn/problems/redundant-connection-ii/)
    - [x] [1579. 保证图可完全遍历](https://leetcode.cn/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/)
 4. **带权关系与离线查询**：维护变量比值，按边权组织连通性查询。
-   - [ ] [399. 除法求值](https://leetcode.cn/problems/evaluate-division/)
+   - [x] [399. 除法求值](https://leetcode.cn/problems/evaluate-division/)
    - [ ] [1697. 检查边长度限制的路径是否存在](https://leetcode.cn/problems/checking-existence-of-edge-length-limited-paths/)
 5. **数值关联与路径计数**：通过公因数建组，按节点值合并并统计贡献。
    - [ ] [952. 按公因数计算最大组件大小](https://leetcode.cn/problems/largest-component-size-by-common-factor/)
