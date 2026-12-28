@@ -10,7 +10,7 @@
 3. **结构修改与边的取舍**：结合分量计数、入度约束及多套连通状态。
    - [x] [765. 情侣牵手](https://leetcode.cn/problems/couples-holding-hands/)
    - [x] [685. 冗余连接 II](https://leetcode.cn/problems/redundant-connection-ii/)
-   - [ ] [1579. 保证图可完全遍历](https://leetcode.cn/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/)
+   - [x] [1579. 保证图可完全遍历](https://leetcode.cn/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/)
 4. **带权关系与离线查询**：维护变量比值，按边权组织连通性查询。
    - [ ] [399. 除法求值](https://leetcode.cn/problems/evaluate-division/)
    - [ ] [1697. 检查边长度限制的路径是否存在](https://leetcode.cn/problems/checking-existence-of-edge-length-limited-paths/)
