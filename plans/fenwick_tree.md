@@ -3,7 +3,7 @@
 1. **动态区间计数**：练习单点更新、前缀和与查询边界。
    - [x] [3187. 数组中的峰值](https://leetcode.cn/problems/peaks-in-array/)
 2. **值域统计与离散化**：把大小关系转成前缀频次。
-   - [ ] [315. 计算右侧小于当前元素的个数](https://leetcode.cn/problems/count-of-smaller-numbers-after-self/)
+   - [x] [315. 计算右侧小于当前元素的个数](https://leetcode.cn/problems/count-of-smaller-numbers-after-self/)
    - [ ] [1649. 通过指令创建有序数组](https://leetcode.cn/problems/create-sorted-array-through-instructions/)
 3. **不等式与区间计数**：处理严格比较、前缀和及数值偏移。
    - [ ] [493. 翻转对](https://leetcode.cn/problems/reverse-pairs/)
