@@ -16,6 +16,6 @@
    - [x] [1697. 检查边长度限制的路径是否存在](https://leetcode.cn/problems/checking-existence-of-edge-length-limited-paths/)
 5. **数值关联与路径计数**：通过公因数建组，按节点值合并并统计贡献。
    - [x] [952. 按公因数计算最大组件大小](https://leetcode.cn/problems/largest-component-size-by-common-factor/)
-   - [ ] [2421. 好路径的数目](https://leetcode.cn/problems/number-of-good-paths/)
+   - [x] [2421. 好路径的数目](https://leetcode.cn/problems/number-of-good-paths/)
 
 2026-12-23 已批量核对 31 道候选题的本人账号状态与 Plus 属性；排除 7 道已 AC 题及 3 道 Plus 题。以上 12 题均确认未 AC、非 Plus；685 的状态为 `notac`，其余为 `null`。
