@@ -1,6 +1,6 @@
 # 解题计划
 
-当前专题：无。下一专题待选择。
+当前专题：[树状数组](plans/fenwick_tree.md)。下一题：315. 计算右侧小于当前元素的个数，非 Plus。
 
 当前专题与下一题摘要只在本文件维护；专题完成状态见 [专题分类](categories.md)；专题阶段、题单、题目 checkbox 和 Plus 标记在 `plans/*.md` 维护。
 
@@ -27,3 +27,4 @@
 10. [二叉树](plans/binary_tree.md)
 11. [图](plans/graph.md)
 12. [并查集](plans/union_find.md)
+13. [树状数组](plans/fenwick_tree.md)
