@@ -10,7 +10,7 @@
    - [x] [327. 区间和的个数](https://leetcode.cn/problems/count-of-range-sum/)
    - [x] [2426. 满足不等式的数对数目](https://leetcode.cn/problems/number-of-pairs-satisfying-inequality/)
 4. **双向统计与动态位置**：组合多次扫描的计数结果，维护剩余元素位置。
-   - [ ] [2179. 统计数组中好三元组数目](https://leetcode.cn/problems/count-good-triplets-in-an-array/)
+   - [x] [2179. 统计数组中好三元组数目](https://leetcode.cn/problems/count-good-triplets-in-an-array/)
    - [ ] [2659. 将数组清空](https://leetcode.cn/problems/make-array-empty/)
 5. **离线最大值查询**：按条件排序，维护前缀最大值。
    - [ ] [2736. 最大和查询](https://leetcode.cn/problems/maximum-sum-queries/)
