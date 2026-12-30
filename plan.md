@@ -1,6 +1,6 @@
 # 解题计划
 
-当前专题：[树状数组](plans/fenwick_tree.md)。下一题：1649. 通过指令创建有序数组，非 Plus。
+当前专题：[树状数组](plans/fenwick_tree.md)。下一题：493. 翻转对，非 Plus。
 
 当前专题与下一题摘要只在本文件维护；专题完成状态见 [专题分类](categories.md)；专题阶段、题单、题目 checkbox 和 Plus 标记在 `plans/*.md` 维护。
 
