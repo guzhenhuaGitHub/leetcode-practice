@@ -6,7 +6,7 @@
    - [x] [315. 计算右侧小于当前元素的个数](https://leetcode.cn/problems/count-of-smaller-numbers-after-self/)
    - [x] [1649. 通过指令创建有序数组](https://leetcode.cn/problems/create-sorted-array-through-instructions/)
 3. **不等式与区间计数**：处理严格比较、前缀和及数值偏移。
-   - [ ] [493. 翻转对](https://leetcode.cn/problems/reverse-pairs/)
+   - [x] [493. 翻转对](https://leetcode.cn/problems/reverse-pairs/)
    - [ ] [327. 区间和的个数](https://leetcode.cn/problems/count-of-range-sum/)
    - [ ] [2426. 满足不等式的数对数目](https://leetcode.cn/problems/number-of-pairs-satisfying-inequality/)
 4. **双向统计与动态位置**：组合多次扫描的计数结果，维护剩余元素位置。
