@@ -8,7 +8,7 @@
 3. **不等式与区间计数**：处理严格比较、前缀和及数值偏移。
    - [x] [493. 翻转对](https://leetcode.cn/problems/reverse-pairs/)
    - [x] [327. 区间和的个数](https://leetcode.cn/problems/count-of-range-sum/)
-   - [ ] [2426. 满足不等式的数对数目](https://leetcode.cn/problems/number-of-pairs-satisfying-inequality/)
+   - [x] [2426. 满足不等式的数对数目](https://leetcode.cn/problems/number-of-pairs-satisfying-inequality/)
 4. **双向统计与动态位置**：组合多次扫描的计数结果，维护剩余元素位置。
    - [ ] [2179. 统计数组中好三元组数目](https://leetcode.cn/problems/count-good-triplets-in-an-array/)
    - [ ] [2659. 将数组清空](https://leetcode.cn/problems/make-array-empty/)
