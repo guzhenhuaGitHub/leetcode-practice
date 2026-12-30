@@ -77,3 +77,19 @@ def test_insertion_cost_matches_merge_model(instructions: list[int]) -> None:
     expected = reference(instructions)
     actual = Solution().createSortedArray(instructions.copy())
     assert actual == expected
+
+
+@settings(max_examples=100, derandomize=True)
+@given(instructions=st.lists(st.integers(MIN_VALUE, MAX_VALUE), min_size=1, max_size=16))
+@example(instructions=[1, 5, 6, 2])
+@example(instructions=[1, 2, 3, 6, 5, 4])
+@example(instructions=[1, 3, 3, 3, 2, 4, 2, 1, 2])
+@example(instructions=[MIN_VALUE, MIN_VALUE, MAX_VALUE, MAX_VALUE, 2])
+@example(instructions=[2, 2, 1, 3, 2])
+def test_reference_matches_direct_insertion_cost(instructions: list[int]) -> None:
+    expected = 0
+    for i, value in enumerate(instructions):
+        smaller = sum(instructions[j] < value for j in range(i))
+        greater = sum(instructions[j] > value for j in range(i))
+        expected += min(smaller, greater)
+    assert reference(instructions) == expected % MOD
