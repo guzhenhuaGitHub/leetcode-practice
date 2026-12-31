@@ -76,6 +76,7 @@ console.log(summarizeSubmitWorkflow(workflow));
 - 返回 `target`、原始 `verdict`、`next`、仅含变化文本的 `updates`、`check`、下一题 `problem`（完整题面、已有档案标记或错误）。
 - 无参数且当前专题完成时不提交，仅准备后续题资料。
 - `check` 包含整体结果、各项状态和 `detailsPath`；完整日志保存在系统临时目录的独立 `checks.json` 中。
+- pytest摘要在可识别时包含 `counts`，最多列出3个 `failedTests`（每个最多120字符）；失败或超时项包含最多240字符的 `diagnostic`。无法识别的统计不猜测，完整日志保持原样。
 - 不写进度、不提交 Git、不创建题目文件。当前题复查用 `checkPracticeProblem(workflow.target)`，下一题档案验证用 `checkPracticeProblem(workflow.next)`；均只打印返回的摘要，无需重复提交。
 - 摘要保留判题语言（`lang`、`pretty_lang`）及判题／题面清理警告，不包含题面、进度全文或检查日志；需要失败详情时读取 `detailsPath`。
 

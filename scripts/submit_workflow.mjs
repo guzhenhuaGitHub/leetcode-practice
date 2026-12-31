@@ -9,6 +9,37 @@ import { readLeetCodeProblem } from './read_leetcode_problem.mjs';
 
 const execute = promisify(execFile);
 
+function summarizeCheck({ name, status, stdout = '', stderr = '' }) {
+    const summary = { name, status };
+    if (name === 'pytest') {
+        let counts;
+        for (const line of stdout.matchAll(/^\s*(?:=+\s*)?\d+ (?:passed|failed|skipped|errors?|xfailed|xpassed|deselected)\b.*$/gm)) {
+            if (!/\bin \d+(?:\.\d+)?s\b/.test(line[0])) continue;
+            counts = Object.fromEntries(Array.from(
+                line[0].matchAll(/\b(\d+) (passed|failed|skipped|errors?|xfailed|xpassed|deselected)\b/g),
+                match => [match[2] === 'errors' ? 'error' : match[2], Number(match[1])],
+            ));
+        }
+        if (counts) summary.counts = counts;
+        const failedTests = [];
+        for (const match of stdout.matchAll(/^FAILED\s+(\S+)/gm)) {
+            failedTests.push(match[1].slice(0, 120));
+            if (failedTests.length === 3) break;
+        }
+        if (failedTests.length) summary.failedTests = failedTests;
+    }
+    if (status === 'failed' || status === 'timeout') {
+        const error = stdout.match(/^E\s+(.+)$/m)?.[1];
+        const diagnostic = error ?? stdout.match(/^.*\berror:.*$/m)?.[0]
+            ?? stderr.trim().match(/[^\r\n]+$/)?.[0]
+            ?? stdout.match(/^\s*(\S[^\r\n]*)/m)?.[1];
+        summary.diagnostic = (status === 'timeout'
+            ? `检查超时${diagnostic ? '：' + diagnostic : ''}`
+            : diagnostic ?? '检查失败；详情见 checks.json').slice(0, 240);
+    }
+    return summary;
+}
+
 export async function checkPracticeProblem(target) {
     let stdout, stderr, returncode = 0;
     try {
@@ -26,7 +57,7 @@ export async function checkPracticeProblem(target) {
     writeFileSync(detailsPath, JSON.stringify({ ...report, returncode, stderr }, null, 2));
     return {
         success: report.success,
-        checks: report.checks.map(({ name, status }) => ({ name, status })),
+        checks: report.checks.map(summarizeCheck),
         detailsPath,
     };
 }

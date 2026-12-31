@@ -80,7 +80,7 @@ def test_check_summary_preserves_full_logs(success: bool) -> None:
     report: dict[str, Any] = {
         "success": success,
         "checks": [
-            {"name": "pytest", "status": "passed" if success else "failed", "stdout": "details" * 1000},
+            {"name": "pytest", "status": "passed" if success else "failed", "stdout": "printed input: 900 passed in 0.01s\n" + "details" * 1000},
             {"name": "ruff", "status": "passed", "stdout": "All checks passed!"},
             {"name": "mypy", "status": "passed" if success else "failed", "stdout": "Missing return statement"},
             {"name": "examples", "status": "passed", "stdout": "None\nNone\nNone\n"},
@@ -105,11 +105,13 @@ def test_check_summary_preserves_full_logs(success: bool) -> None:
         try:
             details = json.loads(path.read_text())
             assert summary["success"] is success
-            assert summary["checks"] == [
+            assert [{"name": item["name"], "status": item["status"]} for item in summary["checks"]] == [
                 {"name": item["name"], "status": item["status"]} for item in report["checks"]
             ]
             assert "details" * 1000 not in completed.stdout
-            assert "Missing return statement" not in completed.stdout
+            assert "counts" not in summary["checks"][0]
+            if not success:
+                assert summary["checks"][2]["diagnostic"] == "Missing return statement"
             assert details["checks"] == report["checks"]
             assert details["returncode"] == int(not success)
             assert details["stderr"] == "check warning"
@@ -233,3 +235,57 @@ def test_existing_archives_skip_remote_read_without_skipping_checks(
             assert source.read_text() == "user solution\n"
         if test_exists:
             assert test.read_text() == "user tests\n"
+
+
+@settings(max_examples=100, derandomize=True, deadline=None)
+@given(size=st.integers(1, 1000), timeout=st.booleans())
+@example(size=1, timeout=False)
+@example(size=240, timeout=False)
+@example(size=241, timeout=False)
+@example(size=1000, timeout=True)
+def test_check_summary_reports_counts_failures_and_bounded_errors(size: int, timeout: bool) -> None:
+    failure = "tests/test_sample.py::test_" + "x" * size
+    output = (
+        "E   AssertionError: " + "错误" * size + "\n"
+        + "\n".join(f"FAILED {failure}{i} - huge case" for i in range(5))
+        + "\n5 failed, 2 passed, 1 skipped in 0.25s\n"
+    )
+    report = {"success": False, "checks": [
+        {"name": "pytest", "status": "timeout" if timeout else "failed", "stdout": output, "stderr": ""},
+        {"name": "examples", "status": "failed", "stdout": "", "stderr": "Traceback\nValueError: " + "x" * size},
+        {"name": "mypy", "status": "failed", "stdout": "intro\nfile.py:1: error: Missing return statement", "stderr": ""},
+        {"name": "ruff", "status": "failed", "stdout": "", "stderr": ""},
+        {"name": "pytest", "status": "passed", "stdout": "1 xfailed in 0.25s\n", "stderr": ""},
+    ]}
+    with TemporaryDirectory() as directory:
+        executable = Path(directory) / "uv"
+        executable.write_text("#!/bin/sh\nprintf '%s' " + shlex.quote(json.dumps(report)) + "\nexit 1\n")
+        executable.chmod(0o700)
+        completed = subprocess.run(
+            ["node", "--input-type=module", "-e",
+             "import {checkPracticeProblem} from './scripts/submit_workflow.mjs';"
+             "console.log(JSON.stringify(await checkPracticeProblem({category:'test',id:'2'})));"],
+            env={**os.environ, "PATH": directory + os.pathsep + os.environ["PATH"]},
+            text=True, capture_output=True, check=True, timeout=5,
+        )
+        summary = json.loads(completed.stdout)
+        path = Path(summary["detailsPath"])
+        try:
+            item = summary["checks"][0]
+            assert item["counts"] == {"failed": 5, "passed": 2, "skipped": 1}
+            assert len(item["failedTests"]) == 3
+            assert all(len(name) <= 120 for name in item["failedTests"])
+            assert all(name.startswith("tests/test_sample.py::test_") for name in item["failedTests"])
+            assert len(item["diagnostic"]) <= 240
+            assert item["diagnostic"].startswith("检查超时" if timeout else "AssertionError:")
+            assert summary["checks"][1]["diagnostic"].startswith("ValueError:")
+            assert len(summary["checks"][1]["diagnostic"]) <= 240
+            assert summary["checks"][2]["diagnostic"] == "file.py:1: error: Missing return statement"
+            assert summary["checks"][3]["diagnostic"] == "检查失败；详情见 checks.json"
+            assert summary["checks"][4]["counts"] == {"xfailed": 1}
+            assert "diagnostic" not in summary["checks"][4]
+            assert json.loads(path.read_text())["checks"] == report["checks"]
+            assert "huge case" not in completed.stdout
+        finally:
+            path.unlink()
+            path.parent.rmdir()
