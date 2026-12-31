@@ -59,6 +59,25 @@ console.log(result);
 - 取得 ID 后的异常附带 `submissionId`、`url`。
 - 请求已尝试时附带 `submissionAttempted`。
 
+## 提交工作流
+
+在一次 Eval 中调用，完整结果留在变量里，只打印摘要：
+
+```javascript
+const { runSubmitWorkflow, summarizeSubmitWorkflow } =
+    await import(`${process.cwd()}/scripts/submit_workflow.mjs`);
+const workflow = await runSubmitWorkflow(browser, "");
+console.log(summarizeSubmitWorkflow(workflow));
+```
+
+- 每次调用最多提交一次；非最终 AC 不运行后续检查或读取。
+- AC 后并行运行原单题检查与下一题读取，失败分别返回 `error`，互不取消。
+- 返回 `target`、原始 `verdict`、`next`、仅含变化文本的 `updates`、`check`、完整下一题 `problem`。
+- 无参数且当前专题完成时不提交，仅读取后续题。
+- `check` 包含整体结果、各项状态和 `detailsPath`；完整日志保存在系统临时目录的独立 `checks.json` 中。
+- 不写进度、不提交 Git、不创建题目文件。复查可调用导出的 `checkPracticeProblem(target)`，无需重复提交。
+- 摘要不包含题面、进度全文或检查日志；需要失败详情时读取 `detailsPath`。
+
 ## 定位题目与推进计划
 
 ### 只读定位
@@ -150,6 +169,7 @@ uv run mypy scripts/check_problem.py scripts/tests/test_check_problem.py
 | 脚本 | 回归测试 |
 |---|---|
 | `scripts/check_problem.py` | `scripts/tests/test_check_problem.py` |
+| `scripts/submit_workflow.mjs` | `scripts/tests/test_submit_workflow.py` |
 | `scripts/read_leetcode_problem.mjs` | `scripts/tests/test_read_leetcode_problem.py` |
 | `scripts/submit_leetcode_problem.mjs` | `scripts/tests/test_submit_leetcode_problem.py` |
 | `scripts/practice_plan.mjs` | `scripts/tests/test_practice_plan.py` |
