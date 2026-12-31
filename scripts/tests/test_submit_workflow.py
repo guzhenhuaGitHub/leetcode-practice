@@ -1,11 +1,11 @@
 import json
 import os
-import shlex
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
 
+import pytest
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
@@ -31,6 +31,45 @@ const result = await runSubmitWorkflow({}, config.argument, {
 });
 console.log(JSON.stringify({result,summary:summarizeSubmitWorkflow(result),submits,checks,reads}));
 """
+
+
+@pytest.fixture(scope="module")
+def uv_stub(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    directory = tmp_path_factory.mktemp("uv-stub")
+    executable = directory / "uv"
+    executable.write_text(
+        "#!/bin/sh\n"
+        "printf '%s' \"$LEETCODE_TEST_REPORT\"\n"
+        "printf '%s' \"$LEETCODE_TEST_STDERR\" >&2\n"
+        "exit \"$LEETCODE_TEST_EXIT\"\n"
+    )
+    executable.chmod(0o700)
+    return directory
+
+
+def run_check_report(
+    report: dict[str, Any], uv_stub: Path, returncode: int = 1, stderr: str = "",
+) -> tuple[dict[str, Any], dict[str, Any], str]:
+    completed = subprocess.run(
+        ["node", "--input-type=module", "-e",
+         "import {checkPracticeProblem} from './scripts/submit_workflow.mjs';"
+         "console.log(JSON.stringify(await checkPracticeProblem({category:'test',id:'2'})));"],
+        env={
+            **os.environ,
+            "PATH": str(uv_stub) + os.pathsep + os.environ["PATH"],
+            "LEETCODE_TEST_REPORT": json.dumps(report),
+            "LEETCODE_TEST_STDERR": stderr,
+            "LEETCODE_TEST_EXIT": str(returncode),
+        },
+        text=True, capture_output=True, check=True, timeout=5,
+    )
+    summary = json.loads(completed.stdout)
+    path = Path(summary["detailsPath"])
+    try:
+        return summary, json.loads(path.read_text()), completed.stdout
+    finally:
+        path.unlink()
+        path.parent.rmdir()
 
 
 @settings(max_examples=100, derandomize=True, deadline=None)
@@ -76,7 +115,7 @@ def test_workflow_preserves_independent_results(
 
 @settings(max_examples=100, derandomize=True, deadline=None)
 @given(success=st.booleans())
-def test_check_summary_preserves_full_logs(success: bool) -> None:
+def test_check_summary_preserves_full_logs(uv_stub: Path, success: bool) -> None:
     report: dict[str, Any] = {
         "success": success,
         "checks": [
@@ -86,38 +125,18 @@ def test_check_summary_preserves_full_logs(success: bool) -> None:
             {"name": "examples", "status": "passed", "stdout": "None\nNone\nNone\n"},
         ],
     }
-    with TemporaryDirectory() as directory:
-        executable = Path(directory) / "uv"
-        executable.write_text(
-            "#!/bin/sh\nprintf '%s' " + shlex.quote(json.dumps(report))
-            + f"\nprintf '%s' 'check warning' >&2\nexit {int(not success)}\n"
-        )
-        executable.chmod(0o700)
-        completed = subprocess.run(
-            ["node", "--input-type=module", "-e",
-             "import {checkPracticeProblem} from './scripts/submit_workflow.mjs';"
-             "console.log(JSON.stringify(await checkPracticeProblem({category:'test',id:'2'})));"],
-            env={**os.environ, "PATH": directory + os.pathsep + os.environ["PATH"]},
-            text=True, capture_output=True, check=True, timeout=5,
-        )
-        summary = json.loads(completed.stdout)
-        path = Path(summary["detailsPath"])
-        try:
-            details = json.loads(path.read_text())
-            assert summary["success"] is success
-            assert [{"name": item["name"], "status": item["status"]} for item in summary["checks"]] == [
-                {"name": item["name"], "status": item["status"]} for item in report["checks"]
-            ]
-            assert "details" * 1000 not in completed.stdout
-            assert "counts" not in summary["checks"][0]
-            if not success:
-                assert summary["checks"][2]["diagnostic"] == "Missing return statement"
-            assert details["checks"] == report["checks"]
-            assert details["returncode"] == int(not success)
-            assert details["stderr"] == "check warning"
-        finally:
-            path.unlink()
-            path.parent.rmdir()
+    summary, details, output = run_check_report(report, uv_stub, int(not success), "check warning")
+    assert summary["success"] is success
+    assert [{"name": item["name"], "status": item["status"]} for item in summary["checks"]] == [
+        {"name": item["name"], "status": item["status"]} for item in report["checks"]
+    ]
+    assert "details" * 1000 not in output
+    assert "counts" not in summary["checks"][0]
+    if not success:
+        assert summary["checks"][2]["diagnostic"] == "Missing return statement"
+    assert details["checks"] == report["checks"]
+    assert details["returncode"] == int(not success)
+    assert details["stderr"] == "check warning"
 
 
 @settings(max_examples=100, derandomize=True, deadline=None)
@@ -240,10 +259,21 @@ def test_existing_archives_skip_remote_read_without_skipping_checks(
 @settings(max_examples=100, derandomize=True, deadline=None)
 @given(size=st.integers(1, 1000), timeout=st.booleans())
 @example(size=1, timeout=False)
-@example(size=240, timeout=False)
-@example(size=241, timeout=False)
+@example(size=91, timeout=False)
+@example(size=92, timeout=False)
+@example(size=93, timeout=False)
+@example(size=111, timeout=False)
+@example(size=112, timeout=False)
+@example(size=113, timeout=False)
+@example(size=109, timeout=True)
+@example(size=110, timeout=True)
+@example(size=227, timeout=False)
+@example(size=228, timeout=False)
+@example(size=229, timeout=False)
 @example(size=1000, timeout=True)
-def test_check_summary_reports_counts_failures_and_bounded_errors(size: int, timeout: bool) -> None:
+def test_check_summary_reports_counts_failures_and_bounded_errors(
+    uv_stub: Path, size: int, timeout: bool,
+) -> None:
     failure = "tests/test_sample.py::test_" + "x" * size
     output = (
         "E   AssertionError: " + "错误" * size + "\n"
@@ -257,35 +287,16 @@ def test_check_summary_reports_counts_failures_and_bounded_errors(size: int, tim
         {"name": "ruff", "status": "failed", "stdout": "", "stderr": ""},
         {"name": "pytest", "status": "passed", "stdout": "1 xfailed in 0.25s\n", "stderr": ""},
     ]}
-    with TemporaryDirectory() as directory:
-        executable = Path(directory) / "uv"
-        executable.write_text("#!/bin/sh\nprintf '%s' " + shlex.quote(json.dumps(report)) + "\nexit 1\n")
-        executable.chmod(0o700)
-        completed = subprocess.run(
-            ["node", "--input-type=module", "-e",
-             "import {checkPracticeProblem} from './scripts/submit_workflow.mjs';"
-             "console.log(JSON.stringify(await checkPracticeProblem({category:'test',id:'2'})));"],
-            env={**os.environ, "PATH": directory + os.pathsep + os.environ["PATH"]},
-            text=True, capture_output=True, check=True, timeout=5,
-        )
-        summary = json.loads(completed.stdout)
-        path = Path(summary["detailsPath"])
-        try:
-            item = summary["checks"][0]
-            assert item["counts"] == {"failed": 5, "passed": 2, "skipped": 1}
-            assert len(item["failedTests"]) == 3
-            assert all(len(name) <= 120 for name in item["failedTests"])
-            assert all(name.startswith("tests/test_sample.py::test_") for name in item["failedTests"])
-            assert len(item["diagnostic"]) <= 240
-            assert item["diagnostic"].startswith("检查超时" if timeout else "AssertionError:")
-            assert summary["checks"][1]["diagnostic"].startswith("ValueError:")
-            assert len(summary["checks"][1]["diagnostic"]) <= 240
-            assert summary["checks"][2]["diagnostic"] == "file.py:1: error: Missing return statement"
-            assert summary["checks"][3]["diagnostic"] == "检查失败；详情见 checks.json"
-            assert summary["checks"][4]["counts"] == {"xfailed": 1}
-            assert "diagnostic" not in summary["checks"][4]
-            assert json.loads(path.read_text())["checks"] == report["checks"]
-            assert "huge case" not in completed.stdout
-        finally:
-            path.unlink()
-            path.parent.rmdir()
+    summary, details, printed = run_check_report(report, uv_stub)
+    item = summary["checks"][0]
+    assert item["counts"] == {"failed": 5, "passed": 2, "skipped": 1}
+    assert item["failedTests"] == [f"{failure}{i}"[:120] for i in range(3)]
+    diagnostic = ("检查超时：" if timeout else "") + "AssertionError: " + "错误" * size
+    assert item["diagnostic"] == diagnostic[:240]
+    assert summary["checks"][1]["diagnostic"] == ("ValueError: " + "x" * size)[:240]
+    assert summary["checks"][2]["diagnostic"] == "file.py:1: error: Missing return statement"
+    assert summary["checks"][3]["diagnostic"] == "检查失败；详情见 checks.json"
+    assert summary["checks"][4]["counts"] == {"xfailed": 1}
+    assert "diagnostic" not in summary["checks"][4]
+    assert details["checks"] == report["checks"]
+    assert "huge case" not in printed
