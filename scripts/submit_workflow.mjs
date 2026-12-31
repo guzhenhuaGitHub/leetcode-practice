@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process';
-import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
@@ -53,7 +53,10 @@ export async function runSubmitWorkflow(browser, argument = '', services = {}) {
     // 两项失败独立保留；AC 后一个失败不得阻止另一项完成。
     const [checked, sourced] = await Promise.allSettled([
         target ? Promise.resolve().then(() => check(target)) : Promise.resolve(null),
-        next ? Promise.resolve().then(() => problem(browser, next.slug)) : Promise.resolve(null),
+        next ? Promise.resolve().then(() => {
+            if (existsSync(next.sourcePath) && existsSync(next.testPath)) return { existing: true };
+            return problem(browser, next.slug);
+        }) : Promise.resolve(null),
     ]);
     const updates = {};
     if (progress) {
@@ -85,7 +88,7 @@ export function summarizeSubmitWorkflow(result) {
             lang: verdict.lang, pretty_lang: verdict.pretty_lang, cleanupWarning: verdict.cleanupWarning,
         },
         changedPaths: Object.keys(updates ?? {}),
-        problem: problem && (problem.error ? problem : {
+        problem: problem && (problem.error || problem.existing ? problem : {
             id: problem.id, title: problem.title, isPaidOnly: problem.isPaidOnly,
             cleanupWarning: problem.cleanupWarning,
         }),

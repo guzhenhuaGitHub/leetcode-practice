@@ -7,8 +7,8 @@ argument-hint: "[题号]"
 
 项目规则见 `AGENTS.md`，接口用法见 `scripts/README.md`。本命令只编排流程：
 
-1. **编排**：一次 Eval 调用 `runSubmitWorkflow(browser, 参数)`，保留完整结果，仅打印 `summarizeSubmitWorkflow`。脚本定位并提交一次；最终 AC 后并行检查当前题与读取下一题，返回变化文本及检查详情路径。
+1. **编排**：一次 Eval 调用 `runSubmitWorkflow(browser, 参数)`，保留完整结果，仅打印 `summarizeSubmitWorkflow`。脚本定位并提交一次；最终 AC 后并行检查当前题与准备下一题资料，返回变化文本及检查详情路径。
 2. **进度与提交**：仅应用返回的变化；失败时读取 `detailsPath` 修复，用 `checkPracticeProblem(target)` 复查并仅打印摘要。检查通过后，用 Eval `commit` 仅提交已完成题及相关进度，不 push。AC 后单项失败不阻断其他步骤。
-3. **衔接**：复用返回的题面准备下一题档案，用 `checkPracticeProblem(next)` 验证并仅打印摘要，失败详情按需读取。无后续题时推荐专题供用户选择，再批量核对候选。新计划与下一题档案不纳入上一步提交。
+3. **衔接**：有下一题时，`problem.existing` 表示档案齐全；否则复用返回题面仅补缺失文件。两种情况都用 `checkPracticeProblem(next)` 验证并仅打印摘要，失败详情按需读取。无后续题时推荐专题供用户选择，再批量核对候选。新计划与下一题档案不纳入上一步提交。
 
 报告判题结果及链接、提交哈希、下一专题／题目及文件路径、检查结果和阻碍。

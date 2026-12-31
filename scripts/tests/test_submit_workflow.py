@@ -149,3 +149,87 @@ console.log(JSON.stringify({calls,result,error}));
         assert output["result"]["updates"] == {}
     else:
         assert output["error"]
+
+
+ARCHIVE_HARNESS = r"""
+import {runSubmitWorkflow, summarizeSubmitWorkflow} from './scripts/submit_workflow.mjs';
+import {readFileSync} from 'node:fs';
+const config = JSON.parse(readFileSync(0, 'utf8'));
+process.chdir(config.root);
+const index = `当前专题：[测试](plans/test.md)。下一题：${config.historical ? '2. 第二题' : '1. 第一题'}，非 Plus。\n## 专题目录\n1. [测试](plans/test.md)`;
+const plan = `## 测试\n - [${config.historical ? 'x' : ' '}] [1. 第一题](https://leetcode.cn/problems/first/)\n - [ ] [2. 第二题](https://leetcode.cn/problems/second/)`;
+let submits = 0, checks = 0, reads = 0;
+const result = await runSubmitWorkflow({}, config.historical ? '1' : '', {
+ read: path => path === 'plan.md' ? index : path === 'categories.md' ? '## 测试' : plan,
+ submit: async () => {submits++;return {finished:true,state:'SUCCESS',status_msg:'Accepted',timedOut:false};},
+ check: async () => {
+  checks++;
+  if(config.checkError)throw Error('check failed');
+  return {success:true,checks:[{name:'pytest',status:'passed'}],detailsPath:'/tmp/checks.json'};
+ },
+ problem: async () => {
+  reads++;
+  if(config.readError)throw Error('source unavailable');
+  return {id:'2',title:'第二题',isPaidOnly:false,statementHtml:'中文题面'};
+ },
+});
+console.log(JSON.stringify({result,summary:summarizeSubmitWorkflow(result),submits,checks,reads,index}));
+"""
+
+
+@settings(max_examples=100, derandomize=True, deadline=None)
+@given(
+    source_exists=st.booleans(), test_exists=st.booleans(), historical=st.booleans(),
+    check_error=st.booleans(), read_error=st.booleans(),
+)
+@example(source_exists=False, test_exists=False, historical=False, check_error=False, read_error=False)
+@example(source_exists=True, test_exists=False, historical=False, check_error=False, read_error=False)
+@example(source_exists=False, test_exists=True, historical=False, check_error=False, read_error=False)
+@example(source_exists=True, test_exists=True, historical=False, check_error=False, read_error=True)
+@example(source_exists=True, test_exists=True, historical=True, check_error=True, read_error=True)
+def test_existing_archives_skip_remote_read_without_skipping_checks(
+    source_exists: bool, test_exists: bool, historical: bool, check_error: bool, read_error: bool,
+) -> None:
+    with TemporaryDirectory() as directory:
+        source = Path(directory) / "libs/test/problem_2.py"
+        test = Path(directory) / "tests/test/test_2.py"
+        for path, exists, content in (
+            (source, source_exists, "user solution\n"),
+            (test, test_exists, "user tests\n"),
+        ):
+            if exists:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content)
+        completed = subprocess.run(
+            ["node", "--input-type=module", "-e", ARCHIVE_HARNESS],
+            input=json.dumps({
+                "root": directory, "historical": historical,
+                "checkError": check_error, "readError": read_error,
+            }),
+            text=True, capture_output=True, check=True, timeout=5,
+        )
+        output: dict[str, Any] = json.loads(completed.stdout)
+        complete = source_exists and test_exists
+        assert output["submits"] == output["checks"] == 1
+        assert output["reads"] == int(not complete)
+        result = output["result"]
+        assert result["next"]["sourcePath"] == "libs/test/problem_2.py"
+        assert result["next"]["testPath"] == "tests/test/test_2.py"
+        assert ("error" in result["check"]) is check_error
+        if complete:
+            assert result["problem"] == {"existing": True}
+            assert output["summary"]["problem"] == {"existing": True}
+        else:
+            assert ("error" in result["problem"]) is read_error
+            if not read_error:
+                assert result["problem"]["statementHtml"] == "中文题面"
+        if historical:
+            assert result["updates"] == {}
+        else:
+            assert "[x] [1." in result["updates"]["plans/test.md"]
+        assert source.exists() is source_exists
+        assert test.exists() is test_exists
+        if source_exists:
+            assert source.read_text() == "user solution\n"
+        if test_exists:
+            assert test.read_text() == "user tests\n"
