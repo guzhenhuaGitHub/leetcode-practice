@@ -71,12 +71,12 @@ console.log(summarizeSubmitWorkflow(workflow));
 ```
 
 - 每次调用最多提交一次；非最终 AC 不运行后续检查或读取。
-- AC 后并行运行原单题检查与下一题读取，失败分别返回 `error`，互不取消。
+- AC 后并行运行原单题检查与下一题读取，失败分别返回 `error`，互不取消；成功与失败路径均保留 `cleanupWarning`。
 - 返回 `target`、原始 `verdict`、`next`、仅含变化文本的 `updates`、`check`、完整下一题 `problem`。
 - 无参数且当前专题完成时不提交，仅读取后续题。
 - `check` 包含整体结果、各项状态和 `detailsPath`；完整日志保存在系统临时目录的独立 `checks.json` 中。
-- 不写进度、不提交 Git、不创建题目文件。复查可调用导出的 `checkPracticeProblem(target)`，无需重复提交。
-- 摘要不包含题面、进度全文或检查日志；需要失败详情时读取 `detailsPath`。
+- 不写进度、不提交 Git、不创建题目文件。当前题复查用 `checkPracticeProblem(workflow.target)`，下一题档案验证用 `checkPracticeProblem(workflow.next)`；均只打印返回的摘要，无需重复提交。
+- 摘要保留判题语言（`lang`、`pretty_lang`）及判题／题面清理警告，不包含题面、进度全文或检查日志；需要失败详情时读取 `detailsPath`。
 
 ## 定位题目与推进计划
 

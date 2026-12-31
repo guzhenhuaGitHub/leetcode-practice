@@ -21,9 +21,13 @@ const checking = new Promise(resolve => startedCheck = resolve);
 const reading = new Promise(resolve => startedRead = resolve);
 const result = await runSubmitWorkflow({}, config.argument, {
  read: path => path === 'plan.md' ? index : path === 'categories.md' ? '## 测试' : plan,
- submit: async () => {submits++;return {finished:true,state:'SUCCESS',status_msg:config.ac?'Accepted':'Wrong Answer',timedOut:false};},
+ submit: async () => {submits++;return {finished:true,state:'SUCCESS',status_msg:config.ac?'Accepted':'Wrong Answer',timedOut:false,lang:'python3',pretty_lang:'Python3',cleanupWarning:'提交标签清理失败'};},
  check: async () => {checks++;startedCheck();await reading;if(config.checkError)throw Error('check failed');return {success:false,checks:[{name:'pytest',status:'failed'}],detailsPath:'/tmp/checks.json'};},
- problem: async () => {reads++;startedRead();await checking;if(config.readError)throw Error('source failed');return {id:'2',title:'第二题',isPaidOnly:false,statementHtml:'中文题面'};},
+ problem: async () => {
+  reads++;startedRead();await checking;
+  if(config.readError)throw Object.assign(Error('source failed'), {cleanupWarning:'题面标签清理失败'});
+  return {id:'2',title:'第二题',isPaidOnly:false,statementHtml:'中文题面',cleanupWarning:'题面标签清理失败'};
+ },
 });
 console.log(JSON.stringify({result,summary:summarizeSubmitWorkflow(result),submits,checks,reads}));
 """
@@ -47,6 +51,10 @@ def test_workflow_preserves_independent_results(
     output: dict[str, Any] = json.loads(completed.stdout)
     assert output["submits"] == 1
     assert output["checks"] == output["reads"] == int(ac)
+    verdict = output["summary"]["verdict"]
+    assert verdict["lang"] == "python3"
+    assert verdict["pretty_lang"] == "Python3"
+    assert verdict["cleanupWarning"] == "提交标签清理失败"
     if not ac:
         assert "updates" not in output["result"]
         return
@@ -56,6 +64,10 @@ def test_workflow_preserves_independent_results(
     assert "[x] [1." in result["updates"]["plans/test.md"]
     assert ("error" in result["check"]) is check_error
     assert ("error" in result["problem"]) is read_error
+    assert result["problem"]["cleanupWarning"] == "题面标签清理失败"
+    assert output["summary"]["problem"]["cleanupWarning"] == "题面标签清理失败"
+    if read_error:
+        assert result["problem"]["error"] == "source failed"
     if not check_error:
         assert result["check"]["success"] is False
         assert output["summary"]["check"]["detailsPath"] == "/tmp/checks.json"
@@ -67,18 +79,24 @@ def test_workflow_preserves_independent_results(
 def test_check_summary_preserves_full_logs(success: bool) -> None:
     report: dict[str, Any] = {
         "success": success,
-        "checks": [{"name": "pytest", "status": "passed" if success else "failed", "stdout": "details" * 1000}],
+        "checks": [
+            {"name": "pytest", "status": "passed" if success else "failed", "stdout": "details" * 1000},
+            {"name": "ruff", "status": "passed", "stdout": "All checks passed!"},
+            {"name": "mypy", "status": "passed" if success else "failed", "stdout": "Missing return statement"},
+            {"name": "examples", "status": "passed", "stdout": "None\nNone\nNone\n"},
+        ],
     }
     with TemporaryDirectory() as directory:
         executable = Path(directory) / "uv"
         executable.write_text(
-            "#!/bin/sh\nprintf '%s' " + shlex.quote(json.dumps(report)) + f"\nexit {int(not success)}\n"
+            "#!/bin/sh\nprintf '%s' " + shlex.quote(json.dumps(report))
+            + f"\nprintf '%s' 'check warning' >&2\nexit {int(not success)}\n"
         )
         executable.chmod(0o700)
         completed = subprocess.run(
             ["node", "--input-type=module", "-e",
              "import {checkPracticeProblem} from './scripts/submit_workflow.mjs';"
-             "console.log(JSON.stringify(await checkPracticeProblem({category:'test',id:'1'})));"],
+             "console.log(JSON.stringify(await checkPracticeProblem({category:'test',id:'2'})));"],
             env={**os.environ, "PATH": directory + os.pathsep + os.environ["PATH"]},
             text=True, capture_output=True, check=True, timeout=5,
         )
@@ -87,9 +105,14 @@ def test_check_summary_preserves_full_logs(success: bool) -> None:
         try:
             details = json.loads(path.read_text())
             assert summary["success"] is success
-            assert summary["checks"] == [{"name": "pytest", "status": report["checks"][0]["status"]}]
+            assert summary["checks"] == [
+                {"name": item["name"], "status": item["status"]} for item in report["checks"]
+            ]
+            assert "details" * 1000 not in completed.stdout
+            assert "Missing return statement" not in completed.stdout
             assert details["checks"] == report["checks"]
             assert details["returncode"] == int(not success)
+            assert details["stderr"] == "check warning"
         finally:
             path.unlink()
             path.parent.rmdir()

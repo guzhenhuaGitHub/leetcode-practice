@@ -65,8 +65,12 @@ export async function runSubmitWorkflow(browser, argument = '', services = {}) {
     }
     return {
         target, verdict, next, updates,
-        check: checked.status === 'fulfilled' ? checked.value : { error: checked.reason.message },
-        problem: sourced.status === 'fulfilled' ? sourced.value : { error: sourced.reason.message },
+        check: checked.status === 'fulfilled' ? checked.value : {
+            error: checked.reason.message, cleanupWarning: checked.reason.cleanupWarning,
+        },
+        problem: sourced.status === 'fulfilled' ? sourced.value : {
+            error: sourced.reason.message, cleanupWarning: sourced.reason.cleanupWarning,
+        },
     };
 }
 
@@ -78,8 +82,12 @@ export function summarizeSubmitWorkflow(result) {
             status: verdict.status_msg, finished: verdict.finished, timedOut: verdict.timedOut,
             correct: verdict.total_correct, total: verdict.total_testcases,
             runtime: verdict.status_runtime, memory: verdict.status_memory, url: verdict.url,
+            lang: verdict.lang, pretty_lang: verdict.pretty_lang, cleanupWarning: verdict.cleanupWarning,
         },
         changedPaths: Object.keys(updates ?? {}),
-        problem: problem && (problem.error ? problem : { id: problem.id, title: problem.title, isPaidOnly: problem.isPaidOnly }),
+        problem: problem && (problem.error ? problem : {
+            id: problem.id, title: problem.title, isPaidOnly: problem.isPaidOnly,
+            cleanupWarning: problem.cleanupWarning,
+        }),
     };
 }
