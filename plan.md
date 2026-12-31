@@ -1,6 +1,6 @@
 # 解题计划
 
-当前专题：无。下一专题待选择。
+当前专题：[最短路](plans/shortest_path.md)。下一题：743. 网络延迟时间，非 Plus。
 
 本文件维护当前专题、下一题摘要与专题目录。
 专题阶段、题单、题目勾选及 Plus 标记见各专题计划；专题完成状态见 [专题分类](categories.md)。
@@ -27,3 +27,4 @@
 11. [图](plans/graph.md)
 12. [并查集](plans/union_find.md)
 13. [树状数组](plans/fenwick_tree.md)
+14. [最短路](plans/shortest_path.md)
