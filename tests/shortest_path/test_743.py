@@ -55,6 +55,34 @@ def cases(draw: st.DrawFn, max_n: int = MAX_N) -> Case:
 @example(case=([[i + 1, i, 0] for i in range(1, MAX_N)], MAX_N, MAX_N))
 @example(case=([[u, v, MAX_WEIGHT] for u in range(1, MAX_N + 1) for v in range(1, MAX_N + 1) if u != v][:MAX_EDGES], MAX_N, 1))
 @example(case=([[u, v, 0] for u in range(1, MAX_N + 1) for v in range(1, MAX_N + 1) if u != v][:MAX_EDGES], MAX_N, MAX_N))
+@example(
+    case=(
+        [
+            [2, 4, 10],
+            [5, 2, 38],
+            [3, 4, 33],
+            [4, 2, 76],
+            [3, 2, 64],
+            [1, 5, 54],
+            [1, 4, 98],
+            [2, 3, 61],
+            [2, 1, 0],
+            [3, 5, 77],
+            [5, 1, 34],
+            [3, 1, 79],
+            [5, 3, 2],
+            [1, 2, 59],
+            [4, 3, 46],
+            [5, 4, 44],
+            [2, 5, 89],
+            [4, 5, 21],
+            [1, 3, 86],
+            [4, 1, 95],
+        ],
+        5,
+        1,
+    )
+)
 def test_network_delay_matches_edge_relaxation(case: Case) -> None:
     times, n, k = case
     expected = reference(times, n, k)
