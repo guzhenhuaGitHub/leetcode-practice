@@ -27,11 +27,17 @@ def reference(times: list[list[int]], n: int, k: int) -> int:
 def cases(draw: st.DrawFn, max_n: int = MAX_N) -> Case:
     n = draw(st.integers(2, max_n))
     k = draw(st.integers(1, n))
-    identifiers = draw(st.lists(
-        st.integers(0, n * (n - 1) - 1),
-        min_size=1, max_size=min(MAX_EDGES, n * (n - 1)), unique=True,
-    ))
-    weights = draw(st.lists(st.integers(0, MAX_WEIGHT), min_size=len(identifiers), max_size=len(identifiers)))
+    identifiers = draw(
+        st.lists(
+            st.integers(0, n * (n - 1) - 1),
+            min_size=1,
+            max_size=min(MAX_EDGES, n * (n - 1)),
+            unique=True,
+        )
+    )
+    weights = draw(
+        st.lists(st.integers(0, MAX_WEIGHT), min_size=len(identifiers), max_size=len(identifiers))
+    )
     times = []
     for identifier, weight in zip(identifiers, weights, strict=True):
         u, offset = divmod(identifier, n - 1)
@@ -53,8 +59,22 @@ def cases(draw: st.DrawFn, max_n: int = MAX_N) -> Case:
 @example(case=([[1, 2, 1]], MAX_N, MAX_N))
 @example(case=([[i, i + 1, MAX_WEIGHT] for i in range(MAX_N - 1, 0, -1)], MAX_N, 1))
 @example(case=([[i + 1, i, 0] for i in range(1, MAX_N)], MAX_N, MAX_N))
-@example(case=([[u, v, MAX_WEIGHT] for u in range(1, MAX_N + 1) for v in range(1, MAX_N + 1) if u != v][:MAX_EDGES], MAX_N, 1))
-@example(case=([[u, v, 0] for u in range(1, MAX_N + 1) for v in range(1, MAX_N + 1) if u != v][:MAX_EDGES], MAX_N, MAX_N))
+@example(
+    case=(
+        [[u, v, MAX_WEIGHT] for u in range(1, MAX_N + 1) for v in range(1, MAX_N + 1) if u != v][
+            :MAX_EDGES
+        ],
+        MAX_N,
+        1,
+    )
+)
+@example(
+    case=(
+        [[u, v, 0] for u in range(1, MAX_N + 1) for v in range(1, MAX_N + 1) if u != v][:MAX_EDGES],
+        MAX_N,
+        MAX_N,
+    )
+)
 @example(
     case=(
         [
@@ -96,6 +116,34 @@ def test_network_delay_matches_edge_relaxation(case: Case) -> None:
 @example(case=([[1, 2, 1]], 2, 2))
 @example(case=([[1, 2, 0], [2, 3, 0], [3, 1, 0]], 3, 1))
 @example(case=([[1, 2, 10], [1, 3, 1], [3, 2, 1]], 3, 1))
+@example(
+    case=(
+        [
+            [2, 4, 10],
+            [5, 2, 38],
+            [3, 4, 33],
+            [4, 2, 76],
+            [3, 2, 64],
+            [1, 5, 54],
+            [1, 4, 98],
+            [2, 3, 61],
+            [2, 1, 0],
+            [3, 5, 77],
+            [5, 1, 34],
+            [3, 1, 79],
+            [5, 3, 2],
+            [1, 2, 59],
+            [4, 3, 46],
+            [5, 4, 44],
+            [2, 5, 89],
+            [4, 5, 21],
+            [1, 3, 86],
+            [4, 1, 95],
+        ],
+        5,
+        1,
+    )
+)
 def test_reference_matches_simple_path_enumeration(case: Case) -> None:
     times, n, k = case
     adjacency: list[list[tuple[int, int]]] = [[] for _ in range(n)]

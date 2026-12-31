@@ -1,7 +1,7 @@
 ## 最短路
 
 1. **单源最短路**：练习距离松弛、优先队列与不可达节点。
-   - [ ] [743. 网络延迟时间](https://leetcode.cn/problems/network-delay-time/)
+   - [x] [743. 网络延迟时间](https://leetcode.cn/problems/network-delay-time/)
    - [ ] [1514. 概率最大的路径](https://leetcode.cn/problems/path-with-maximum-probability/)
 2. **路径代价变形**：处理路径上的最大边权。
    - [ ] [1631. 最小体力消耗路径](https://leetcode.cn/problems/path-with-minimum-effort/)
