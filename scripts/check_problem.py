@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import TypedDict
 
@@ -74,30 +75,29 @@ def check_problem(root: Path, category: str, problem_id: str) -> CheckReport:
         commands.append(
             ("examples", [sys.executable, "-m", f"libs.{category}.problem_{problem_id}"])
         )
-    checks: list[CheckResult] = []
-    for name, command in commands:
+
+    def run_check(command: tuple[str, list[str]]) -> CheckResult:
+        name, arguments = command
         try:
-            result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=30)
+            result = subprocess.run(arguments, cwd=root, capture_output=True, text=True, timeout=30)
         except subprocess.TimeoutExpired as error:
-            checks.append(
-                {
-                    "name": name,
-                    "status": "timeout",
-                    "returncode": None,
-                    "stdout": text(error.stdout),
-                    "stderr": text(error.stderr),
-                }
-            )
-        else:
-            checks.append(
-                {
-                    "name": name,
-                    "status": "passed" if result.returncode == 0 else "failed",
-                    "returncode": result.returncode,
-                    "stdout": result.stdout,
-                    "stderr": result.stderr,
-                }
-            )
+            return {
+                "name": name,
+                "status": "timeout",
+                "returncode": None,
+                "stdout": text(error.stdout),
+                "stderr": text(error.stderr),
+            }
+        return {
+            "name": name,
+            "status": "passed" if result.returncode == 0 else "failed",
+            "returncode": result.returncode,
+            "stdout": result.stdout,
+            "stderr": result.stderr,
+        }
+
+    with ThreadPoolExecutor(max_workers=len(commands)) as executor:
+        checks = list(executor.map(run_check, commands))
     if not examples:
         checks.append(
             {

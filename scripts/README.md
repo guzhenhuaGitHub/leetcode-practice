@@ -15,7 +15,7 @@ uv run python scripts/check_problem.py fenwick_tree 1649
 ```
 
 - **参数**：专题英文 snake_case、正整数题号。
-- **执行**：使用当前 Python 环境，依次运行该题 pytest、Ruff、mypy 和存在的顶层 main。每项限时 30 秒；失败或超时仍执行其余检查。
+- **执行**：使用当前 Python 环境，并行运行该题 pytest、Ruff、mypy 和存在的顶层 main，结果固定按此顺序返回。每项独立限时 30 秒；失败或超时不取消其余检查。
 - **返回**：JSON 包含整体 `success`；`checks` 中每项包含 `name`、`status`、`returncode`、`stdout`、`stderr`。无 main 时状态为 `not_applicable`。
 
 | 退出码 | 含义 |
